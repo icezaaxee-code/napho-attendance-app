@@ -8,30 +8,17 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
   
-  <!-- 📦 SheetJS -->
+  <!-- 📦 SheetJS & Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
-  <!-- 📌 1. แท็กตั้งชื่อ Web App บนหน้าจอโฮม iOS และ Theme Color -->
-  <meta name="apple-mobile-web-app-title" content="เช็คชื่อ">
+  <!-- 📌 แท็ก PWA บน iOS -->
+  <meta name="apple-mobile-web-app-title" content="เช็คชื่อนาโพธิ์">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0b0f19">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/RFyY06vm/Generated-Image-y-Us-Ne-GEJc-MD2CGV7.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://i.postimg.cc/RFyY06vm/Generated-Image-y-Us-Ne-GEJc-MD2CGV7.png">
 
-  <!-- 📌 2. เชื่อมไฟล์ Web Manifest สำหรับ Android / Chrome / PWA -->
-  <link rel="manifest" href="/manifest.json">
-
-  <!-- 📌 3. กำหนดค่าไอคอนสำหรับ iOS / Safari (บังคับใช้ไฟล์ .png) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="/icon.png?v=2">
-  <link rel="apple-touch-icon-precomposed" href="/icon.png?v=2">
-
-  <!-- 📌 4. Open Graph สำหรับแสดงพรีวิวเมื่อกดแชร์ -->
-  <meta property="og:title" content="ระบบเช็คชื่อ โรงเรียนบ้านนาโพธิ์">
-  <meta property="og:image" content="/icon.png?v=2">
-
-  <!-- 📌 5. Favicon ทั่วไป -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/icon.png?v=2">
-  <link rel="shortcut icon" href="/icon.png?v=2">
-  
   <style>
     :root {
       --bg-color: #0b0f19;
@@ -119,7 +106,7 @@
 
   <div class="container" style="max-width: 650px;">
 
-    <!-- 📌 HEADER พร้อมป้ายวันที่แบบกระจก -->
+    <!-- 📌 HEADER -->
     <div class="app-header">
       <img src="https://i.postimg.cc/59DMTNtF/Logo-napho-Photoroom.png" alt="โลโก้" class="app-logo">
       <h2 class="app-title">ระบบเช็คชื่อรายคาบเรียน</h2>
@@ -150,7 +137,9 @@
 
         <div class="row g-2 mb-2">
           <div class="col-6">
-            <select id="daySelect" onchange="updateSessionOptions()"><option value="จันทร์">จันทร์</option><option value="อังคาร">อังคาร</option><option value="พุธ">พุธ</option><option value="พฤหัสบดี">พฤหัสบดี</option><option value="ศุกร์">ศุกร์</option></select>
+            <select id="daySelect" onchange="updateSessionOptions()">
+              <option value="จันทร์">จันทร์</option><option value="อังคาร">อังคาร</option><option value="พุธ">พุธ</option><option value="พฤหัสบดี">พฤหัสบดี</option><option value="ศุกร์">ศุกร์</option>
+            </select>
           </div>
           <div class="col-6">
             <select id="sessionSelect" onchange="onDateOrSessionChange()">
@@ -191,7 +180,7 @@
       <div class="custom-card">
         <h6 class="fw-bold mb-3 text-info"><i class="bi bi-search me-1"></i> ศูนย์การวิเคราะห์ (Analytics)</h6>
         
-        <div class="row g-2 mb-3">
+        <div class="row g-2 mb-2">
           <div class="col-6">
             <select id="analysisClassSelect" class="fw-bold" onchange="loadAnalyticsMainData()">
               <option value="" selected disabled>-- เลือกชั้นเรียน --</option>
@@ -199,12 +188,27 @@
             </select>
           </div>
           <div class="col-6">
-            <select id="analysisTimeSelect" class="fw-bold" onchange="loadAnalyticsMainData()">
+            <select id="analysisTimeSelect" class="fw-bold" onchange="toggleCustomDateInputs()">
               <option value="all">📚 ดูข้อมูลทั้งหมด</option>
               <option value="today">📅 เฉพาะวันนี้</option>
               <option value="this_week">📅 7 วันล่าสุด</option>
               <option value="last_30">📅 30 วันล่าสุด</option>
+              <option value="custom">📆 กำหนดช่วงวันที่เอง</option>
             </select>
+          </div>
+        </div>
+
+        <!-- 📌 ส่วนปฏิทินเลือกช่วงวันที่ (Custom Date Range) -->
+        <div id="customDateRangeBox" class="p-2 mb-3 rounded bg-dark border border-secondary" style="display:none;">
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="small text-muted mb-1">ตั้งแต่วันที่:</label>
+              <input type="date" id="anaStartDate" onchange="loadAnalyticsMainData()">
+            </div>
+            <div class="col-6">
+              <label class="small text-muted mb-1">ถึงวันที่:</label>
+              <input type="date" id="anaEndDate" onchange="loadAnalyticsMainData()">
+            </div>
           </div>
         </div>
 
@@ -224,7 +228,7 @@
           <label class="btn btn-outline-bw" for="viewPerson">รายบุคคล</label>
 
           <input type="radio" class="btn-check" name="anaViewType" id="viewDiscipline" onclick="switchAnalyticsView('discipline')">
-          <label class="btn btn-outline-bw text-warning" for="viewDiscipline">⚠️ กลุ่มเสี่ยงด้านวินัย</label>
+          <label class="btn btn-outline-bw text-warning" for="viewDiscipline">⚠️ วินัย</label>
         </div>
 
         <div id="analyticsResultArea" class="loading">กรุณาเลือกระดับชั้นเรียนเพื่อดูสถิติ</div>
@@ -237,16 +241,18 @@
     <div id="tab-content-schedule" class="main-tab-content" style="display:none;">
       <div class="custom-card">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <select id="scheduleClassSelect" class="fw-bold" style="max-width: 65%;" onchange="renderScheduleTable()">
+          <select id="scheduleClassSelect" class="fw-bold" style="max-width: 55%;" onchange="renderScheduleTable()">
             <option value="" selected disabled>-- เลือกห้องเรียน --</option>
           </select>
-          <span class="text-muted small"><i class="bi bi-info-circle"></i> คลิกช่องวิชาเพื่อแก้ไข (Admin)</span>
+          <button class="btn btn-sm btn-outline-warning fw-bold" onclick="openBulkScheduleModal()">
+            <i class="bi bi-calendar-range me-1"></i> แก้ตารางทั้งวัน
+          </button>
         </div>
         <div id="scheduleResultArea" class="loading">เลือกระดับชั้นเพื่อดูตารางเรียน</div>
       </div>
     </div>
 
-    <!-- 🔑 ปุ่มเข้าสู่ระบบ Admin ด้านล่างสุดของหน้าเว็บ -->
+    <!-- 🔑 ปุ่ม Admin สำรองข้อมูล -->
     <div class="text-center mt-4 mb-3">
       <button class="btn btn-sm btn-outline-secondary opacity-75" onclick="openAdminModalForBackup()">
         <i class="bi bi-shield-lock-fill me-1"></i> เข้าสู่ระบบจัดการ Admin (สำรองข้อมูล)
@@ -255,117 +261,135 @@
 
   </div> <!-- สิ้นสุด .container -->
 
-<!-- 🔍 Modal ดูประวัติ & สถิติรายบุคคล -->
+  <!-- 🔍 Modal สถิติรายบุคคล -->
   <div class="modal fade" id="studentDetailModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content" style="background:#1e293b; color:#fff; border-radius:16px;">
-        <div class="modal-header border-secondary d-flex justify-content-between align-items-center">
-          <h6 class="modal-title fw-bold text-white mb-0" id="detailModalTitle">
-            <i class="bi bi-person-badge text-info me-2"></i> สถิติและประวัติรายบุคคล
-          </h6>
-          <div class="d-flex align-items-center gap-2">
-            <!-- 📌 ปุ่มดาวน์โหลดสถิติรายบุคคล ย้ายมาวางข้างปุ่มกากบาท -->
-            <button type="button" class="btn btn-sm btn-outline-success fw-bold" id="btnDownloadSingleStudent" onclick="downloadSingleStudentCSV()">
-              <i class="bi bi-download me-1"></i> ดาวน์โหลด (.xls)
-            </button>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
+        <div class="modal-header border-secondary">
+          <h6 class="modal-title fw-bold" id="detailModalTitle"><i class="bi bi-person-badge text-info me-2"></i> สถิติและประวัติรายบุคคล</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body" id="detailModalBody">
           <div class="loading">กำลังโหลดข้อมูล...</div>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-success btn-sm fw-bold w-100" id="btnDownloadSingleStudent" onclick="downloadSingleStudentCSV()">
+            <i class="bi bi-download me-1"></i> ดาวน์โหลดสถิตินี้ (CSV)
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 🔑 Modal จัดการระบบ Admin (รองรับ Password Autofill + บันทึกตารางเรียนทีเดียว 7 คาบ) -->
-  <div class="modal fade" id="adminScheduleModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <!-- 📅 Modal แก้ไขตารางเรียนทั้งวัน (Bulk Edit) -->
+  <div class="modal fade" id="bulkScheduleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content" style="background:#1e293b; color:#fff; border-radius:16px;">
-        
-        <!-- ใช้ฟอร์มมาตรฐานเพื่อให้ Chrome / Safari เด้งจำรหัสผ่าน -->
-        <form id="adminForm" onsubmit="event.preventDefault(); submitAdminAction();">
-          <div class="modal-header border-secondary">
-            <h6 class="modal-title fw-bold" id="adminModalTitle">
-              <i class="bi bi-shield-lock-fill text-warning me-2"></i> ระบบจัดการ Admin
-            </h6>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        <div class="modal-header border-secondary">
+          <h6 class="modal-title fw-bold text-warning"><i class="bi bi-pencil-square me-2"></i> แก้ไขตารางเรียนทั้งวัน (Admin)</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="small text-muted mb-1">เลือกระดับชั้น:</label>
+            <select id="bulkClassSelect" class="fw-bold" onchange="loadDayScheduleIntoModal()"></select>
           </div>
-          
-          <div class="modal-body">
-            <!-- Username ล่องหนสำหรับช่วย Browser Autofill Password -->
-            <input type="text" name="username" value="admin" autocomplete="username" style="display:none;">
+          <div class="mb-3">
+            <label class="small text-muted mb-1">เลือกวัน:</label>
+            <select id="bulkDaySelect" class="fw-bold" onchange="loadDayScheduleIntoModal()">
+              <option value="จันทร์">จันทร์</option><option value="อังคาร">อังคาร</option><option value="พุธ">พุธ</option><option value="พฤหัสบดี">พฤหัสบดี</option><option value="ศุกร์">ศุกร์</option>
+            </select>
+          </div>
+          <div class="p-2 mb-2 rounded bg-dark border border-secondary">
+            <small class="text-info fw-bold">ระบุรายวิชา (คาบ 1 - 7):</small>
+            <div class="row g-2 mt-1">
+              <div class="col-6"><input type="text" id="bulkHour_1" placeholder="คาบ 1 (08.40)"></div>
+              <div class="col-6"><input type="text" id="bulkHour_2" placeholder="คาบ 2 (09.30)"></div>
+              <div class="col-6"><input type="text" id="bulkHour_3" placeholder="คาบ 3 (10.20)"></div>
+              <div class="col-6"><input type="text" id="bulkHour_4" placeholder="คาบ 4 (11.10)"></div>
+              <div class="col-12 text-center text-muted small py-1 bg-secondary rounded">--- พักกลางวัน (12.00) ---</div>
+              <div class="col-4"><input type="text" id="bulkHour_5" placeholder="คาบ 5 (13.00)"></div>
+              <div class="col-4"><input type="text" id="bulkHour_6" placeholder="คาบ 6 (13.50)"></div>
+              <div class="col-4"><input type="text" id="bulkHour_7" placeholder="คาบ 7 (14.40)"></div>
+            </div>
+          </div>
+          <input type="password" id="bulkAdminPassword" class="text-center mt-2" placeholder="🔑 ใส่รหัสผ่าน Admin">
+        </div>
+        <div class="modal-footer border-secondary">
+          <button class="btn btn-primary w-100 fw-bold" onclick="saveBulkScheduleAdmin()">💾 บันทึกตารางเรียนประจำวันนี้</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            <div id="adminPasswordGroup" class="mb-3">
-              <label class="form-label text-warning small fw-bold"><i class="bi bi-key-fill me-1"></i> รหัสผ่าน Admin:</label>
-              <input type="password" id="adminPassword" name="password" autocomplete="current-password" class="text-center fw-bold" placeholder="🔑 ใส่รหัสผ่าน Admin">
+  <!-- 🔑 Modal จัดการระบบ Admin (แก้ไขรายวิชาเดี่ยว / สำรองข้อมูล) -->
+  <div class="modal fade" id="adminScheduleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background:#1e293b; color:#fff; border-radius:16px;">
+        <div class="modal-header border-secondary">
+          <h6 class="modal-title fw-bold" id="adminModalTitle">
+            <i class="bi bi-shield-lock-fill text-warning me-2"></i> ระบบจัดการ Admin
+          </h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="password" id="adminPassword" class="mb-3 text-center" placeholder="🔑 ใส่รหัสผ่าน Admin">
+          
+          <!-- โหมดแก้ไขตารางเรียนรายช่อง -->
+          <div id="adminEditScheduleArea" style="display:none;">
+            <div class="p-2 mb-3 rounded bg-dark border border-secondary text-center">
+              <span class="text-info fw-bold" id="editModalTargetText">วัน... | คาบ...</span>
+            </div>
+            <input type="text" id="adminSubject" placeholder="ป้อนชื่อวิชาใหม่ (หากเว้นว่างไว้จะเป็นการลบวิชา)" class="mb-3">
+            <button class="btn btn-primary w-100 fw-bold mb-2" onclick="saveScheduleAdmin()">
+              💾 บันทึกการเปลี่ยนแปลงตารางเรียน
+            </button>
+          </div>
+
+          <!-- โหมดสำรองข้อมูล & Restore -->
+          <div id="adminBackupArea" style="display:none;">
+            <div class="alert alert-dark border-secondary p-2 mb-3 text-center small text-white-50">
+              จัดการสำรองข้อมูล นำเข้าข้อมูล และล้างประวัติการเช็คชื่อ
             </div>
             
-            <!-- 📌 1. โหมดแก้ไขตารางเรียน (กรอกครบ 7 คาบแล้วกดบันทึกทีเดียว) -->
-            <div id="adminEditScheduleArea" style="display:none;">
-              <div class="p-2 mb-3 rounded bg-dark border border-secondary text-center">
-                <span class="text-info fw-bold" id="editModalTargetText">ชั้น... | วัน...</span>
-              </div>
+            <button class="btn btn-warning w-100 fw-bold text-dark mb-3" onclick="downloadBackupAdmin()">
+              <i class="bi bi-box-seam-fill me-1"></i> สำรองข้อมูลการเช็คชื่อทั้งหมด (Backup Excel)
+            </button>
 
-              <div id="scheduleBatchInputsGroup">
-                <!-- ช่องป้อนวิชา 7 คาบจะถูกเรนเดอร์ผ่าน JS -->
-              </div>
+            <hr class="border-secondary">
 
-              <button type="submit" class="btn btn-primary w-100 fw-bold mt-2 mb-2">
-                💾 บันทึกตารางเรียนทั้งหมด
+            <div class="mb-3 text-start">
+              <label class="form-label text-info fw-bold small mb-1">
+                <i class="bi bi-file-earmark-arrow-up me-1"></i> นำเข้าไฟล์สำรอง (.xlsx, .xls, .csv):
+              </label>
+              <input type="file" id="restoreFileInput" accept=".xlsx, .xls, .csv" class="form-control form-control-sm bg-dark text-white border-secondary mb-2">
+              <button class="btn btn-outline-info w-100 fw-bold" onclick="uploadRestoreAdmin()">
+                📥 นำเข้าข้อมูลกลับคืนระบบ (Restore)
               </button>
             </div>
 
-            <!-- 📌 2. โหมดสำรองข้อมูล & Restore & ลบข้อมูล 6 เดือน -->
-            <div id="adminBackupArea" style="display:none;">
-              <div class="alert alert-dark border-secondary p-2 mb-3 text-center small text-white-50">
-                จัดการสำรองข้อมูล นำเข้าข้อมูล และล้างประวัติการเช็คชื่อ
-              </div>
-              
-              <button type="button" class="btn btn-warning w-100 fw-bold text-dark mb-3" onclick="downloadBackupAdmin()">
-                <i class="bi bi-box-seam-fill me-1"></i> สำรองข้อมูลการเช็คชื่อทั้งหมด (Backup Excel)
-              </button>
+            <hr class="border-secondary">
 
-              <hr class="border-secondary">
-
-              <div class="mb-3 text-start">
-                <label class="form-label text-info fw-bold small mb-1">
-                  <i class="bi bi-file-earmark-arrow-up me-1"></i> นำเข้าไฟล์สำรอง (.xlsx, .xls, .csv):
-                </label>
-                <input type="file" id="restoreFileInput" accept=".xlsx, .xls, .csv" class="form-control form-control-sm bg-dark text-white border-secondary mb-2">
-                <button type="button" class="btn btn-outline-info w-100 fw-bold" onclick="uploadRestoreAdmin()">
-                  📥 นำเข้าข้อมูลกลับคืนระบบ (Restore)
-                </button>
-              </div>
-
-              <hr class="border-secondary">
-
-              <button type="button" class="btn btn-outline-danger w-100 fw-bold" onclick="clearOldDataAdmin()">
-                <i class="bi bi-trash3-fill me-1"></i> ลบข้อมูลการเช็คชื่อย้อนหลังเกิน 6 เดือน
-              </button>
-            </div>
+            <button class="btn btn-outline-danger w-100 fw-bold" onclick="clearOldDataAdmin()">
+              <i class="bi bi-trash3-fill me-1"></i> ลบข้อมูลการเช็คชื่อย้อนหลังเกิน 6 เดือน
+            </button>
           </div>
-        </form>
-
+        </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
+    // 📌 วาง Web App URL จาก Apps Script ของคุณที่นี่
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxNdz-phXryVhkMtnZqwbsv-2Ged7nZlbv4llpmXN4xLyHxsJrRnM3GgAaeGVYR5-22/exec";
 
+    // 🌉 Bridge รองรับทั้ง Vercel (Fetch) และ Google Apps Script iframe
     const google = {
       script: {
         run: {
-          withSuccessHandler: function(callback) {
-            this._callback = callback;
-            return this;
-          },
-          withFailureHandler: function(failCallback) {
-            this._failCallback = failCallback;
-            return this;
-          },
+          withSuccessHandler: function(callback) { this._callback = callback; return this; },
+          withFailureHandler: function(failCallback) { this._failCallback = failCallback; return this; },
           _callApi: function(actionName, payloadData) {
             const cb = this._callback;
             const fCb = this._failCallback;
@@ -389,7 +413,7 @@
           getScheduleData: function() { this._callApi('getScheduleData', {}); },
           getExistingAttendance: function(targetDateStr, session, className) { this._callApi('getExistingAttendance', { targetDateStr, session, className }); },
           saveUnifiedAttendance: function(dataToSave) { this._callApi('saveUnifiedAttendance', dataToSave); },
-          getAnalyticsRawData: function(className, timeFilter) { this._callApi('getAnalyticsRawData', { className, timeFilter }); },
+          getAnalyticsRawData: function(className, timeFilter, startDateStr, endDateStr) { this._callApi('getAnalyticsRawData', { className, timeFilter, startDateStr, endDateStr }); },
           saveScheduleData: function(pwd, day, cls, hour, subj) { this._callApi('saveScheduleData', { password: pwd, day, cls, hour, subject: subj }); },
           saveDailyScheduleData: function(pwd, day, cls, scheduleObj) { this._callApi('saveDailyScheduleData', { password: pwd, day, cls, scheduleObj }); },
           getAllSheetsBackupData: function(pwd) { this._callApi('getAllSheetsBackupData', { password: pwd }); },
@@ -400,90 +424,16 @@
     };
   </script>
   <script>
-    // ==========================================
-    // 📌 GLOBAL VARIABLES & INITIAL STATES
-    // ==========================================
     var allStudentsData = [];
     var currentFilteredStudents = [];
     var rawAnalyticsRecords = [];
     var dbSchedule = {};
-    var adminModal, detailModal;
+    var adminModal, detailModal, bulkModal;
     var currentAnalyticsSubView = 'room';
     var selectedEditDay = "", selectedEditHour = "", selectedEditClass = "";
     var activeModalStudentName = "";
+    var analyticsChartInstance = null;
 
-    // 📌 ตัวแปรจำสิทธิ์ Admin ล็อกอินครั้งเดียวค้างไว้ในหน้านี้
-    var isAdminLoggedIn = false;
-    var currentAdminPassword = "";
-    var currentAdminMode = "schedule"; // "schedule" หรือ "backup"
-
-    // ==========================================
-    // ⏰ DATE & CLOCK MANAGEMENT
-    // ==========================================
-    function updateDateDisplay(dObj) {
-      var dateInput = document.getElementById('checkDateInput');
-      var val = dateInput ? dateInput.value : '';
-      
-      if (!dObj) {
-        dObj = val ? new Date(val) : new Date();
-      }
-      
-      var dayName = dObj.toLocaleDateString('th-TH', { weekday: 'long' });
-      var dateNum = dObj.getDate();
-      var monthYearStr = dObj.toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
-      
-      var now = new Date();
-      var timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      
-      var displayElem = document.getElementById('currentDateDisplay');
-      if (displayElem) {
-        displayElem.innerText = `${dayName}ที่ ${dateNum} ${monthYearStr} | ⏰ ${timeStr} น.`;
-      }
-      
-      var days = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
-      var daySelectElem = document.getElementById('daySelect');
-      if (daySelectElem && dObj.getDay() >= 1 && dObj.getDay() <= 5) {
-        daySelectElem.value = days[dObj.getDay()];
-      }
-    }
-
-    function autoSelectSessionByTime() {
-      const now = new Date();
-      const hours = now.getHours();
-      const minutes = now.getMinutes();
-      const totalMinutes = hours * 60 + minutes;
-
-      let sessionValue = "เข้าแถวเช้า";
-
-      if (totalMinutes >= 520 && totalMinutes < 570) {         // 08:40 - 09:29
-        sessionValue = "คาบ 1";
-      } else if (totalMinutes >= 570 && totalMinutes < 620) {  // 09:30 - 10:19
-        sessionValue = "คาบ 2";
-      } else if (totalMinutes >= 620 && totalMinutes < 670) {  // 10:20 - 11:09
-        sessionValue = "คาบ 3";
-      } else if (totalMinutes >= 670 && totalMinutes < 720) {  // 11:10 - 11:59
-        sessionValue = "คาบ 4";
-      } else if (totalMinutes >= 720 && totalMinutes < 780) {  // 12:00 - 12:59
-        sessionValue = "เข้าแถวเที่ยง";
-      } else if (totalMinutes >= 780 && totalMinutes < 830) {  // 13:00 - 13:49
-        sessionValue = "คาบ 5";
-      } else if (totalMinutes >= 830 && totalMinutes < 880) {  // 13:50 - 14:39
-        sessionValue = "คาบ 6";
-      } else if (totalMinutes >= 880 && totalMinutes < 930) {  // 14:40 - 15:29
-        sessionValue = "คาบ 7";
-      } else if (totalMinutes >= 930) {                       // 15:30 น. เป็นต้นไป
-        sessionValue = "เข้าแถวเย็น";
-      } else {                                                // ก่อน 08:40 น.
-        sessionValue = "เข้าแถวเช้า";
-      }
-
-      var sessionElem = document.getElementById('sessionSelect');
-      if (sessionElem) sessionElem.value = sessionValue;
-    }
-
-    // ==========================================
-    // 🚀 SINGLE WINDOW.ONLOAD
-    // ==========================================
     window.onload = function() {
       google.script.run.withSuccessHandler(initClassDropdowns).getStudentListAll('all');
       google.script.run.withSuccessHandler(function(data){ dbSchedule = data; }).getScheduleData();
@@ -495,25 +445,58 @@
       var todayStr = `${yyyy}-${mm}-${dd}`;
 
       var dateInput = document.getElementById('checkDateInput');
-      if (dateInput) {
-        dateInput.value = todayStr;
-        dateInput.setAttribute('max', todayStr);
-      }
+      dateInput.value = todayStr;
+      dateInput.setAttribute('max', todayStr);
 
-      updateDateDisplay(today);
-      setInterval(function() { updateDateDisplay(); }, 1000);
+      document.getElementById('anaStartDate').value = todayStr;
+      document.getElementById('anaEndDate').value = todayStr;
+
+      updateDateDisplay();
+      setInterval(updateDateDisplay, 1000);
       autoSelectSessionByTime();
     };
 
-    // ==========================================
-    // 📝 EVENT HANDLERS & NAVIGATION
-    // ==========================================
-    function onDateOrSessionChange() {
+    function autoSelectSessionByTime() {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const totalMinutes = hours * 60 + minutes;
+
+      let sessionValue = "เข้าแถวเช้า";
+      if (totalMinutes >= 520 && totalMinutes < 570) sessionValue = "คาบ 1";
+      else if (totalMinutes >= 570 && totalMinutes < 620) sessionValue = "คาบ 2";
+      else if (totalMinutes >= 620 && totalMinutes < 670) sessionValue = "คาบ 3";
+      else if (totalMinutes >= 670 && totalMinutes < 720) sessionValue = "คาบ 4";
+      else if (totalMinutes >= 720 && totalMinutes < 780) sessionValue = "เข้าแถวเที่ยง";
+      else if (totalMinutes >= 780 && totalMinutes < 830) sessionValue = "คาบ 5";
+      else if (totalMinutes >= 830 && totalMinutes < 880) sessionValue = "คาบ 6";
+      else if (totalMinutes >= 880 && totalMinutes < 930) sessionValue = "คาบ 7";
+      else if (totalMinutes >= 930) sessionValue = "เข้าแถวเย็น";
+
+      document.getElementById('sessionSelect').value = sessionValue;
+    }
+
+    function updateDateDisplay() {
       var val = document.getElementById('checkDateInput').value;
-      if (val) {
-        var dObj = new Date(val);
-        updateDateDisplay(dObj);
+      var dObj = val ? new Date(val) : new Date();
+      
+      var dayName = dObj.toLocaleDateString('th-TH', { weekday: 'long' });
+      var dateNum = dObj.getDate();
+      var monthYearStr = dObj.toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+      
+      var now = new Date();
+      var timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      
+      document.getElementById('currentDateDisplay').innerText = `${dayName}ที่ ${dateNum} ${monthYearStr} | ⏰ ${timeStr} น.`;
+      
+      var days = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+      if (dObj.getDay() >= 1 && dObj.getDay() <= 5) {
+        document.getElementById('daySelect').value = days[dObj.getDay()];
       }
+    }
+
+    function onDateOrSessionChange() {
+      updateDateDisplay();
       loadStudentList();
     }
 
@@ -524,14 +507,18 @@
       var classSel = document.getElementById('classSelect');
       var anaSel = document.getElementById('analysisClassSelect');
       var schSel = document.getElementById('scheduleClassSelect');
+      var bulkSel = document.getElementById('bulkClassSelect');
       
-      if (classSel) classSel.innerHTML = '<option value="" selected disabled>-- เลือกระดับชั้นเรียน --</option>';
+      classSel.innerHTML = '<option value="" selected disabled>-- เลือกระดับชั้นเรียน --</option>';
+      bulkSel.innerHTML = '';
+      
       uniqueRooms.forEach(function(room) {
         if(room) {
           var opt = '<option value="' + room + '">ชั้น ' + room + '</option>';
-          if (classSel) classSel.innerHTML += opt;
-          if (anaSel) anaSel.innerHTML += opt;
-          if (schSel) schSel.innerHTML += opt;
+          classSel.innerHTML += opt;
+          anaSel.innerHTML += opt;
+          schSel.innerHTML += opt;
+          bulkSel.innerHTML += opt;
         }
       });
     }
@@ -600,7 +587,7 @@
       google.script.run.withSuccessHandler(function(existingMap) {
         let html = '';
         currentFilteredStudents.forEach((s, i) => {
-          let savedStatus = existingMap[s.name] || existingMap[s.id] || 'มา';
+          let savedStatus = (s.id && existingMap[s.id]) ? existingMap[s.id] : (existingMap[s.name] || 'มา');
           
           html += `<div class="student-card">
                     <div class="fw-bold text-white mb-1">${s.id ? s.id + ' ' : ''}${s.name}</div>
@@ -647,9 +634,18 @@
       }).saveUnifiedAttendance(dataToSave);
     }
 
-    // ==========================================
-    // 📊 ANALYTICS FUNCTIONS
-    // ==========================================
+    // ANALYTICS CENTER
+    function toggleCustomDateInputs() {
+      const timeFilter = document.getElementById('analysisTimeSelect').value;
+      const box = document.getElementById('customDateRangeBox');
+      if (timeFilter === 'custom') {
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+      loadAnalyticsMainData();
+    }
+
     function switchAnalyticsView(viewType) {
       currentAnalyticsSubView = viewType;
       renderAnalyticsView();
@@ -658,97 +654,84 @@
     function loadAnalyticsMainData() {
       const cls = document.getElementById('analysisClassSelect').value;
       const time = document.getElementById('analysisTimeSelect').value;
+      const sDate = document.getElementById('anaStartDate').value;
+      const eDate = document.getElementById('anaEndDate').value;
       if (!cls) return;
       
       document.getElementById('analyticsResultArea').innerHTML = '<div class="loading">⏳ กำลังคำนวณและประมวลผลสถิติ...</div>';
       google.script.run.withSuccessHandler(function(records) {
         rawAnalyticsRecords = records;
         renderAnalyticsView();
-      }).getAnalyticsRawData(cls, time);
+      }).getAnalyticsRawData(cls, time, sDate, eDate);
     }
 
     function renderAnalyticsView() {
       const area = document.getElementById('analyticsResultArea');
       if (!rawAnalyticsRecords) { area.innerHTML = '<div class="loading">📄 ไม่มีข้อมูล</div>'; return; }
       
-      if (currentAnalyticsSubView === 'room') renderRoomAnalytics(area);
-      else if (currentAnalyticsSubView === 'subject') renderSubjectAnalytics(area);
-      else if (currentAnalyticsSubView === 'person') renderPersonAnalytics(area);
-      else if (currentAnalyticsSubView === 'discipline') renderDisciplineRiskAnalytics(area);
+      if (currentAnalyticsSubView === 'room') {
+        renderRoomAnalytics(area);
+      } else if (currentAnalyticsSubView === 'subject') {
+        renderSubjectAnalytics(area);
+      } else if (currentAnalyticsSubView === 'person') {
+        renderPersonAnalytics(area);
+      } else if (currentAnalyticsSubView === 'discipline') {
+        renderDisciplineRiskAnalytics(area);
+      }
     }
 
-   function renderRoomAnalytics(container) {
-      let totalRecords = rawAnalyticsRecords.length;
-      if (totalRecords === 0) { container.innerHTML = '<div class="loading">📄 ไม่พบข้อมูลการเช็คชื่อช่วงเวลานี้</div>'; return; }
+    function renderRoomAnalytics(container) {
+      let total = rawAnalyticsRecords.length;
+      if (total === 0) { container.innerHTML = '<div class="loading">📄 ไม่พบข้อมูลการเช็คชื่อช่วงเวลานี้</div>'; return; }
 
-      let presentStudents = new Set();
-      let absentStudents = new Set();
-      let leaveStudents = new Set();
-      let skipStudents = new Set();
+      let present = 0, absent = 0, leave = 0, skip = 0, late = 0;
       let problemLogs = [];
 
       rawAnalyticsRecords.forEach(r => {
         let st = r.status;
-        let stuKey = r.stuName || r.studentId || 'unknown';
-
-        if (st === 'มา' || st === 'มาเรียน') {
-          presentStudents.add(stuKey);
-        } else if (st === 'สาย') {
-          presentStudents.add(stuKey);
-        } else if (st === 'ขาด' || st === 'ขาดเรียน') {
-          absentStudents.add(stuKey);
-          problemLogs.push(r);
-        } else if (st === 'ลา') {
-          leaveStudents.add(stuKey);
-        } else if (st === 'หนีเรียน') {
-          skipStudents.add(stuKey);
-          problemLogs.push(r);
-        }
+        if (st === 'มา' || st === 'มาเรียน') present++;
+        else if (st === 'สาย') { late++; present++; }
+        else if (st === 'ขาด' || st === 'ขาดเรียน') { absent++; problemLogs.push(r); }
+        else if (st === 'ลา') leave++;
+        else if (st === 'หนีเรียน') { skip++; problemLogs.push(r); }
       });
 
-      let presentCountAll = 0;
-      rawAnalyticsRecords.forEach(r => {
-        if (['มา', 'มาเรียน', 'สาย'].includes(r.status)) presentCountAll++;
-      });
-      let rate = ((presentCountAll / totalRecords) * 100).toFixed(1);
+      let rate = ((present / total) * 100).toFixed(1);
 
-      let html = `<div class="stat-box p-3 text-center mb-3">
-                    <div class="small text-white fw-bold">อัตราการเข้าเรียนรวมของห้อง</div>
-                    <div class="display-4 fw-bold text-info">${rate}%</div>
-                    <div class="small text-white fw-bold">คิดจากข้อมูลเช็คชื่อทั้งหมด ${totalRecords} รายการ</div>
-                  </div>`;
+      let html = `
+        <div class="stat-box p-3 text-center mb-3">
+          <div class="small text-muted">อัตราการเข้าเรียนรวมของห้อง</div>
+          <div class="display-4 fw-bold text-info">${rate}%</div>
+          <div class="small text-muted">คิดจากข้อมูลเช็คชื่อทั้งหมด ${total} รายการ</div>
+        </div>
 
-      // 📌 ปรับสีตัวเลขให้ตรงกับหัวข้อสถานะ และคำว่า "คน" เป็นสีขาวเข้ม
-      html += `<div class="row g-2 text-center mb-3">
-                <div class="col-6"><div class="stat-box p-2"><span class="text-success fw-bold">✓ มาเรียน</span><h4 class="mb-0 mt-1 text-success fw-bold">${presentStudents.size} <span class="text-white" style="font-size: 0.85rem;">คน</span></h4></div></div>
-                <div class="col-6"><div class="stat-box p-2"><span class="text-danger fw-bold">✕ ขาดเรียน</span><h4 class="mb-0 mt-1 text-danger fw-bold">${absentStudents.size} <span class="text-white" style="font-size: 0.85rem;">คน</span></h4></div></div>
-                <div class="col-6"><div class="stat-box p-2"><span class="text-info fw-bold">📄 ลา</span><h4 class="mb-0 mt-1 text-info fw-bold">${leaveStudents.size} <span class="text-white" style="font-size: 0.85rem;">คน</span></h4></div></div>
-                <div class="col-6"><div class="stat-box p-2"><span class="text-warning fw-bold">⚠️ หนีเรียน</span><h4 class="mb-0 mt-1 text-warning fw-bold">${skipStudents.size} <span class="text-white" style="font-size: 0.85rem;">คน</span></h4></div></div>
-              </div>`;
+        <!-- 📊 พื้นที่แสดงกราฟ Chart.js -->
+        <div class="stat-box p-3 mb-3 text-center">
+          <h6 class="fw-bold text-info mb-2"><i class="bi bi-pie-chart-fill me-1"></i> แผนภูมิสัดส่วนการเข้าเรียน</h6>
+          <div style="max-height: 220px; position: relative;">
+            <canvas id="analyticsDoughnutChart"></canvas>
+          </div>
+        </div>
 
-      html += `<h6 class="fw-bold mt-4 mb-2 text-info"><i class="bi bi-clock-history me-1"></i> ประวัติการ ขาด/หนี (ล่าสุดขึ้นก่อน)</h6>`;
+        <div class="row g-2 text-center mb-3">
+          <div class="col-6"><div class="stat-box p-2"><span class="text-success fw-bold">✓ มาเรียน</span><h4 class="mb-0 mt-1">${present}</h4></div></div>
+          <div class="col-6"><div class="stat-box p-2"><span class="text-danger fw-bold">✕ ขาดเรียน</span><h4 class="mb-0 mt-1">${absent}</h4></div></div>
+          <div class="col-6"><div class="stat-box p-2"><span class="text-info fw-bold">📄 ลา</span><h4 class="mb-0 mt-1">${leave}</h4></div></div>
+          <div class="col-6"><div class="stat-box p-2"><span class="text-warning fw-bold">⚠️ หนีเรียน</span><h4 class="mb-0 mt-1">${skip}</h4></div></div>
+        </div>
+
+        <h6 class="fw-bold mt-4 mb-2 text-info"><i class="bi bi-clock-history me-1"></i> ประวัติการ ขาด/หนี (ล่าสุดขึ้นก่อน)</h6>
+      `;
+
       if (problemLogs.length === 0) {
         html += `<div class="p-3 text-center text-muted">🎉 ไม่มีประวัติการขาดหรือหนีเรียน</div>`;
       } else {
-        html += `<div class="table-wrapper"><table style="color: #ffffff;"><thead><tr><th>วันที่/คาบ</th><th>ชื่อ-สกุล</th><th>สถานะ</th></tr></thead><tbody>`;
+        html += `<div class="table-wrapper"><table><thead><tr><th>วันที่/คาบ</th><th>ชื่อ-สกุล</th><th>สถานะ</th></tr></thead><tbody>`;
         problemLogs.slice().reverse().slice(0, 50).forEach(l => {
           let stClass = (l.status === 'ขาด' || l.status === 'ขาดเรียน') ? 'status-absent-text' : 'status-skip-text';
-          
-          let sessionColor = '#94a3b8';
-          let sName = l.session ? l.session.trim() : '';
-          if (sName.includes('คาบ')) {
-            sessionColor = '#22c55e';
-          } else if (sName.includes('เที่ยง')) {
-            sessionColor = '#eab308';
-          } else if (sName.includes('เช้า')) {
-            sessionColor = '#38bdf8';
-          } else if (sName.includes('เย็น')) {
-            sessionColor = '#c084fc';
-          }
-
           html += `<tr>
-                    <td style="color: #ffffff;">${l.date}<br><small style="color: ${sessionColor}; font-weight: bold;">${l.session}</small></td>
-                    <td style="color: #ffffff;"><b style="color: #ffffff;">${l.stuName}</b><br><small style="color: #94a3b8;">${l.subject}</small></td>
+                    <td>${l.date}<br><small class="text-muted">${l.session}</small></td>
+                    <td><b>${l.stuName}</b><br><small class="text-muted">${l.subject}</small></td>
                     <td class="${stClass}">${l.status}</td>
                   </tr>`;
         });
@@ -756,39 +739,38 @@
       }
 
       container.innerHTML = html;
+
+      // 🎨 วาดกราฟ Chart.js
+      setTimeout(() => {
+        let ctx = document.getElementById('analyticsDoughnutChart');
+        if (ctx) {
+          if (analyticsChartInstance) analyticsChartInstance.destroy();
+          analyticsChartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+              labels: ['มาเรียน', 'สาย', 'ลา', 'ขาดเรียน', 'หนีเรียน'],
+              datasets: [{
+                data: [present - late, late, leave, absent, skip],
+                backgroundColor: ['#10b981', '#f59e0b', '#38bdf8', '#ef4444', '#a855f7'],
+                borderWidth: 1,
+                borderColor: '#1e293b'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Prompt', size: 11 } } }
+              }
+            }
+          });
+        }
+      }, 50);
     }
 
-    // 📌 ฟังก์ชันแมปไอคอน/อีโมจิประจำรายวิชาตามชื่อวิชา
-    function getSubjectIcon(subjName) {
-      if (!subjName) return '📚';
-      const name = subjName.toString().trim();
-      
-      if (name.includes('เข้าแถว') || name.includes('อบรม')) return '🚩';
-      if (name.includes('ไทย')) return '📖';
-      if (name.includes('คณิต')) return '📐';
-      if (name.includes('วิทยาศาสตร์') && !name.includes('คำนวณ')) return '🔬';
-      if (name.includes('คำนวณ') || name.includes('คอมพิวเตอร์')) return '💻';
-      if (name.includes('อังกฤษ')) return '🔤';
-      if (name.includes('สังคม')) return '🌍';
-      if (name.includes('ประวัติ')) return '📜';
-      if (name.includes('สุขศึกษา') || name.includes('พล')) return '⚽';
-      if (name.includes('ศิลป์') || name.includes('ดนตรี') || name.includes('นาฏศิลป์')) return '🎨';
-      if (name.includes('การงาน')) return '🛠️';
-      if (name.includes('แนะแนว')) return '💡';
-      if (name.includes('ลูกเสือ') || name.includes('จิตอาสา') || name.includes('บำเพ็ญ')) return '⚜️';
-      if (name.includes('เศรษฐกิจพอเพียง')) return '🌱';
-      
-      return '📚';
-    }
-
-    // 📌 ปรับปรุง Analytics รายวิชา (เพิ่มดรอปดาวน์กรองวิชา + ไอคอนตรงวิชา)
     function renderSubjectAnalytics(container) {
-      if (!rawAnalyticsRecords || rawAnalyticsRecords.length === 0) { 
-        container.innerHTML = '<div class="loading">📄 ไม่พบข้อมูล</div>'; 
-        return; 
-      }
+      if (rawAnalyticsRecords.length === 0) { container.innerHTML = '<div class="loading">📄 ไม่พบข้อมูล</div>'; return; }
 
-      // 1. จัดกลุ่มข้อมูลแยกตามรายวิชา
       let subjectMap = {};
       rawAnalyticsRecords.forEach(r => {
         let subj = r.subject || "กิจกรรมทั่วไป";
@@ -804,73 +786,26 @@
         }
       });
 
-      let allSubjects = Object.keys(subjectMap);
-      let selectedSubjectFilter = document.getElementById('subjectFilterSelect') ? document.getElementById('subjectFilterSelect').value : 'all';
+      let html = `<div class="alert alert-dark border-secondary p-2 mb-3 text-center fw-bold"><i class="bi bi-journal-text text-info me-1"></i> ข้อมูลรายวิชา และกลุ่มเสี่ยง มส.</div>`;
 
-      // 2. สร้างแถบกรองดรอปดาวน์เลือกดูเฉพาะรายวิชา
-      let html = `<div class="custom-card p-2 mb-3 bg-dark border-secondary">
-                    <div class="row align-items-center g-2">
-                      <div class="col-12 col-md-5 text-start">
-                        <label class="form-label text-info fw-bold small mb-0"><i class="bi bi-filter-circle me-1"></i> เลือกดูเฉพาะรายวิชา:</label>
-                      </div>
-                      <div class="col-12 col-md-7">
-                        <select id="subjectFilterSelect" class="form-select form-select-sm bg-dark text-white border-secondary fw-bold" onchange="renderSubjectAnalytics(document.getElementById('analyticsResultArea'))">
-                          <option value="all" ${selectedSubjectFilter === 'all' ? 'selected' : ''}>🌐 ดูสรุปทุกรายวิชา (${allSubjects.length} วิชา)</option>`;
-      
-      allSubjects.forEach(sName => {
-        let icon = getSubjectIcon(sName);
-        let isSel = (selectedSubjectFilter === sName) ? 'selected' : '';
-        html += `<option value="${sName}" ${isSel}>${icon} ${sName}</option>`;
-      });
-
-      html += `         </select>
-                      </div>
-                    </div>
-                  </div>`;
-
-      // 3. กรองรายวิชาตามที่เลือก
-      let displaySubjects = (selectedSubjectFilter === 'all') 
-        ? allSubjects 
-        : allSubjects.filter(s => s === selectedSubjectFilter);
-
-      if (displaySubjects.length === 0) {
-        html += `<div class="p-3 text-center text-muted">ไม่พบข้อมูลรายวิชาที่เลือก</div>`;
-      }
-
-      // 4. เรนเดอร์การ์ดแสดงผลสถิติรายวิชา
-      displaySubjects.forEach(subj => {
+      for (let subj in subjectMap) {
         let sData = subjectMap[subj];
-        let subRate = parseFloat(((sData.present / sData.total) * 100).toFixed(1));
-        let barClass = subRate >= 80 ? 'bg-info' : 'bg-warning';
-        let subjIcon = getSubjectIcon(subj);
+        let subRate = ((sData.present / sData.total) * 100).toFixed(1);
         
         html += `<div class="mb-4">
-                  <div class="d-flex justify-content-between align-items-center mb-1">
-                    <h6 class="fw-bold text-info mb-0">${subjIcon} ${subj}</h6>
-                    <small class="text-white fw-bold">เข้าเรียนรวม ${subRate}%</small>
-                  </div>
-                  <div class="progress mb-2" style="height: 6px; background-color: rgba(255,255,255,0.1);">
-                    <div class="progress-bar ${barClass}" style="width: ${subRate}%;"></div>
-                  </div>
-                  <div class="table-wrapper"><table><thead><tr><th>ชั้น</th><th>ชื่อ-สกุล (ติด มส.)</th><th>% เวลาเรียน</th></tr></thead><tbody>`;
+                  <h6 class="fw-bold text-info border-bottom border-secondary pb-1"><i class="bi bi-book me-1"></i> ${subj} <small class="text-white">(เข้าเรียน ${subRate}%)</small></h6>
+                  <div class="table-wrapper"><table><thead><tr><th>ชั้น</th><th>ชื่อ-สกุล (ติด มส.)</th><th>%</th></tr></thead><tbody>`;
 
         let riskCount = 0;
         for (let sName in sData.students) {
           let st = sData.students[sName];
-          let pRate = parseFloat(((st.present / st.total) * 100).toFixed(1));
+          let pRate = ((st.present / st.total) * 100).toFixed(1);
           if (pRate < 80.0) {
             riskCount++;
             html += `<tr>
                       <td>${document.getElementById('analysisClassSelect').value}</td>
-                      <td class="text-start"><b>${sName}</b></td>
-                      <td>
-                        <div class="d-flex align-items-center justify-content-center gap-2">
-                          <div class="progress flex-grow-1" style="height: 6px; width: 50px; background-color: rgba(255,255,255,0.1);">
-                            <div class="progress-bar bg-danger" style="width: ${pRate}%;"></div>
-                          </div>
-                          <span class="badge-bw-fail">${pRate}%</span>
-                        </div>
-                      </td>
+                      <td><b>${sName}</b></td>
+                      <td><span class="badge-bw-fail">${pRate}%</span></td>
                     </tr>`;
           }
         }
@@ -880,7 +815,7 @@
         }
 
         html += `</tbody></table></div></div>`;
-      });
+      }
 
       container.innerHTML = html;
     }
@@ -993,7 +928,6 @@
       container.innerHTML = html;
     }
 
-    // 📌 ฟังก์ชัน Modal รายบุคคล (แยกสี มา-สาย-ขาด-หนี และเปลี่ยนสีอัตราเข้าร่วม dynamic)
     function openStudentDetailModal(studentName) {
       activeModalStudentName = studentName;
       document.getElementById('detailModalTitle').innerText = 'สถิติและประวัติ: ' + studentName;
@@ -1010,44 +944,21 @@
           lineTotal++;
           let st = r.status.trim();
           if (st === 'มา' || st === 'มาเรียน') linePresent++;
-          else if (st === 'สาย') lineLate++;
+          else if (st === 'สาย') { lineLate++; linePresent++; }
           else if (st === 'ขาด' || st === 'ขาดเรียน') lineAbsent++;
           else if (st === 'ลา') lineLeave++;
           else if (st === 'หนีเรียน') lineSkip++;
         }
       });
 
-      // คำนวณอัตราการเข้าร่วม (% เข้าเรียนรวมสาย)
-      let attendedTotal = linePresent + lineLate;
-      let lineRateNum = lineTotal > 0 ? parseFloat(((attendedTotal / lineTotal) * 100).toFixed(1)) : 0;
-      
-      // เงื่อนไขสีตัวเลขอัตราการเข้าร่วม (< 80% สีแดง / >= 80% สีเขียว)
-      let rateColorClass = lineRateNum >= 80 ? 'text-success' : 'text-danger';
-      let lineProgressBg = lineRateNum >= 80 ? 'bg-success' : 'bg-danger';
+      let lineRate = lineTotal > 0 ? ((linePresent / lineTotal) * 100).toFixed(1) : "0.0";
 
       let html = `<div class="stat-box p-3 mb-3 border-info">
-                    <h6 class="fw-bold text-info border-bottom border-secondary pb-2"><i class="bi bi-flag-fill me-1"></i> สถิติการเข้าร่วมกิจกรรมเข้าแถว (เช้า/เที่ยง/เย็น)</h6>
-                    <div class="row g-2 text-center mt-2 mb-2">
-                      <div class="col-3">
-                        <div class="text-white fw-bold small">มาเรียน</div>
-                        <div class="fw-bold text-success fs-4 mt-1">${linePresent}</div>
-                      </div>
-                      <div class="col-3">
-                        <div class="text-white fw-bold small">สาย</div>
-                        <div class="fw-bold text-warning fs-4 mt-1">${lineLate}</div>
-                      </div>
-                      <div class="col-3">
-                        <div class="text-white fw-bold small">ขาด/หนีแถว</div>
-                        <div class="fw-bold text-danger fs-4 mt-1">${lineAbsent + lineSkip}</div>
-                      </div>
-                      <div class="col-3">
-                        <div class="text-white fw-bold small">อัตราเข้าร่วม</div>
-                        <div class="fw-bold ${rateColorClass} fs-4 mt-1">${lineRateNum}%</div>
-                      </div>
-                    </div>
-                    <!-- Progress Bar แสดงระดับสถิติ -->
-                    <div class="progress mt-2" style="height: 10px; background-color: rgba(255,255,255,0.1);">
-                      <div class="progress-bar ${lineProgressBg}" role="progressbar" style="width: ${lineRateNum}%;" aria-valuenow="${lineRateNum}" aria-valuemin="0" aria-valuemax="100"></div>
+                    <h6 class="fw-bold text-info border-bottom border-secondary pb-1"><i class="bi bi-flag-fill me-1"></i> สถิติการเข้าร่วมกิจกรรมเข้าแถว (เช้า/เที่ยง/เย็น)</h6>
+                    <div class="row g-2 text-center mt-1">
+                      <div class="col-4"><small class="text-muted">มาเรียน/สาย</small><div class="fw-bold text-success">${linePresent}/${lineTotal}</div></div>
+                      <div class="col-4"><small class="text-muted">ขาด/หนีแถว</small><div class="fw-bold text-danger">${lineAbsent + lineSkip}</div></div>
+                      <div class="col-4"><small class="text-muted">อัตราเข้าร่วม</small><div class="fw-bold text-info">${lineRate}%</div></div>
                     </div>
                   </div>`;
 
@@ -1055,53 +966,32 @@
       studentRecords.forEach(r => {
         if (!lineSessions.includes(r.session.trim())) {
           let subj = r.subject || "ทั่วไป";
-          if (!subjectStats[subj]) subjectStats[subj] = { total: 0, present: 0, absent: 0, skip: 0, late: 0 };
+          if (!subjectStats[subj]) subjectStats[subj] = { total: 0, present: 0, absent: 0, skip: 0 };
           subjectStats[subj].total++;
-          if (r.status === 'มา' || r.status === 'มาเรียน') subjectStats[subj].present++;
-          else if (r.status === 'สาย') subjectStats[subj].late++;
+          if (r.status === 'มา' || r.status === 'มาเรียน' || r.status === 'สาย') subjectStats[subj].present++;
           else if (r.status === 'ขาด' || r.status === 'ขาดเรียน') subjectStats[subj].absent++;
           else if (r.status === 'หนีเรียน') subjectStats[subj].skip++;
         }
       });
 
       html += `<h6 class="fw-bold text-info mb-2">สรุปเวลาเรียนแยกรายวิชา</h6>`;
-      html += `<div class="table-wrapper mb-3"><table><thead><tr><th>วิชา</th><th>มาเรียน</th><th>สาย</th><th>ขาด/หนี</th><th>คิดเป็น (Progress)</th></tr></thead><tbody>`;
+      html += `<div class="table-wrapper mb-3"><table><thead><tr><th>วิชา</th><th>มาเรียน</th><th>ขาด/หนี</th><th>คิดเป็น</th></tr></thead><tbody>`;
       for (let subj in subjectStats) {
         let st = subjectStats[subj];
-        let attendedSubj = st.present + st.late;
-        let rate = parseFloat(((attendedSubj / st.total) * 100).toFixed(1));
-        
-        // แยกสีแสดง % รายวิชา
-        let subjRateColorClass = rate >= 80 ? 'text-success' : 'text-danger';
+        let rate = ((st.present / st.total) * 100).toFixed(1);
         let badge = rate < 80 ? `<span class="badge-bw-fail">${rate}% (มส.)</span>` : `<span class="badge-bw-pass">${rate}%</span>`;
-        let barBg = rate >= 80 ? 'bg-success' : 'bg-danger';
-
-        html += `<tr>
-                  <td class="text-start"><b>${subj}</b></td>
-                  <td class="text-success fw-bold">${st.present}</td>
-                  <td class="text-warning fw-bold">${st.late}</td>
-                  <td class="text-danger fw-bold">${st.absent + st.skip}</td>
-                  <td style="min-width: 140px;">
-                    <div class="d-flex align-items-center gap-2">
-                      <div class="progress flex-grow-1" style="height: 8px; background-color: rgba(255,255,255,0.1);">
-                        <div class="progress-bar ${barBg}" style="width: ${rate}%;"></div>
-                      </div>
-                      <small>${badge}</small>
-                    </div>
-                  </td>
-                </tr>`;
+        html += `<tr><td>${subj}</td><td>${st.present}/${st.total}</td><td>${st.absent + st.skip}</td><td>${badge}</td></tr>`;
       }
       html += `</tbody></table></div>`;
 
-      let problemRecords = studentRecords.filter(r => r.status === 'ขาด' || r.status === 'ขาดเรียน' || r.status === 'หนีเรียน' || r.status === 'สาย');
-      html += `<h6 class="fw-bold text-danger mb-2">ประวัติการ ขาด / หนีเรียน / สาย</h6>`;
+      let problemRecords = studentRecords.filter(r => r.status === 'ขาด' || r.status === 'ขาดเรียน' || r.status === 'หนีเรียน');
+      html += `<h6 class="fw-bold text-danger mb-2">ประวัติการขาด/หนีเรียน</h6>`;
       if (problemRecords.length === 0) {
-        html += `<div class="p-3 text-center text-success fw-bold">🎉 ไม่พบประวัติการขาด หนีเรียน หรือสาย</div>`;
+        html += `<div class="p-3 text-center text-success fw-bold">🎉 ไม่มีประวัติการขาดหรือหนีเรียน</div>`;
       } else {
         html += `<div class="table-wrapper"><table><thead><tr><th>วัน/เวลา</th><th>คาบ</th><th>วิชา</th><th>สถานะ</th></tr></thead><tbody>`;
         problemRecords.forEach(pr => {
-          let stColor = pr.status === 'สาย' ? 'text-warning' : 'text-danger';
-          html += `<tr><td>${pr.date}</td><td>${pr.session}</td><td class="text-start">${pr.subject}</td><td class="${stColor} fw-bold">${pr.status}</td></tr>`;
+          html += `<tr><td>${pr.date}</td><td>${pr.session}</td><td>${pr.subject}</td><td class="text-danger fw-bold">${pr.status}</td></tr>`;
         });
         html += `</tbody></table></div>`;
       }
@@ -1111,46 +1001,13 @@
       detailModal.show();
     }
 
-    // 📌 1. ปุ่มดาวน์โหลดหลัก: ตรวจสอบโหมดรายวิชา (สรุปทุกวิชา VS เฉพาะรายวิชา)
     function downloadAnalyticsCSV() {
-      if (!rawAnalyticsRecords || rawAnalyticsRecords.length === 0) { 
-        alert("ไม่มีข้อมูลสำหรับการดาวน์โหลด"); 
-        return; 
-      }
+      if (!rawAnalyticsRecords || rawAnalyticsRecords.length === 0) { alert("ไม่มีข้อมูลสำหรับการดาวน์โหลด"); return; }
       
-      let filterSel = document.getElementById('subjectFilterSelect');
-      let selectedSubjectFilter = filterSel ? filterSel.value : 'all';
-
-      // 🎯 เงื่อนไข 1: อยู่หน้ารายวิชา + เลือก "ดูสรุปทุกรายวิชา (all)" -> ดาวน์โหลด มส. รวมทุกวิชา
-      if (currentAnalyticsSubView === 'subject' && selectedSubjectFilter === 'all') {
-        exportMSStudentsReport();
-        return;
-      }
-
-      // 🎯 เงื่อนไข 2: อยู่หน้ารายวิชา + เลือก "เจาะจงรายวิชา" -> ดาวน์โหลด มส. เฉพาะวิชานั้น
-      if (currentAnalyticsSubView === 'subject' && selectedSubjectFilter !== 'all') {
-        exportSingleSubjectMSReport(selectedSubjectFilter);
-        return;
-      }
-
-      // กรณีอื่นๆ (เช่น หน้ารายห้อง / รายบุคคล) ดาวน์โหลดรายการตามปกติ
-      let present = 0, late = 0, leave = 0, absent = 0, skip = 0;
       let csvContent = "\uFEFFวันที่,วัน,ช่วงเวลา/คาบ,ชั้นเรียน,วิชา,รหัส,ชื่อ-นามสกุล,สถานะ\n";
-      
       rawAnalyticsRecords.forEach(r => {
-        let st = (r.status || '').trim();
-        if (st === 'มา' || st === 'มาเรียน') present++;
-        else if (st === 'สาย') late++;
-        else if (st === 'ลา') leave++;
-        else if (st === 'ขาด' || st === 'ขาดเรียน') absent++;
-        else if (st === 'หนีเรียน') skip++;
-
         csvContent += `"${r.date}","${r.day}","${r.session}","${r.className}","${r.subject}","${r.stuId}","${r.stuName}","${r.status}"\n`;
       });
-
-      csvContent += "\n";
-      csvContent += `"=","=","=","=","=","=","=","="\n`;
-      csvContent += `"สรุปภาพรวมทั้งหมด","รายการทั้งหมด ${rawAnalyticsRecords.length} รายการ","มาเรียน: ${present}","สาย: ${late}","ลา: ${leave}","ขาดเรียน: ${absent}","หนีเรียน: ${skip}","อัตราเข้าเรียน: ${(((present+late)/rawAnalyticsRecords.length)*100).toFixed(1)}%"\n`;
 
       let blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       let link = document.createElement("a");
@@ -1162,8 +1019,6 @@
       document.body.removeChild(link);
     }
 
-    // 📌 2. ดาวน์โหลดรายงานสถิติรายบุคคล (จัดฟอร์แมต Excel สวยงาม มีสีสัน - ข้อ 1)
-    // 📌 ดาวน์โหลดรายงานสถิติรายบุคคล (จัดระยะลงชื่อตรงตามแนวคอลัมน์ ไม่เว้นบรรทัด)
     function downloadSingleStudentCSV() {
       if (!activeModalStudentName) return;
       let studentRecords = rawAnalyticsRecords.filter(r => r.stuName === activeModalStudentName);
@@ -1173,7 +1028,18 @@
       let className = studentRecords[0].className || document.getElementById('analysisClassSelect').value;
       let todayStr = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
 
-      // คำนวณสถิติเข้าแถว
+      let csvContent = "\uFEFF";
+      csvContent += "====================================================================================================\n";
+      csvContent += "                                      โรงเรียนบ้านนาโพธิ์                                      \n";
+      csvContent += "                         รายงานสรุปสถิติการเข้าเรียนและระเบียบวินัยรายบุคคล                         \n";
+      csvContent += "====================================================================================================\n\n";
+      
+      csvContent += "[ ข้อมูลนักเรียน ]\n";
+      csvContent += `ชื่อ - นามสกุล: "${activeModalStudentName}"\n`;
+      csvContent += `ระดับชั้นเรียน: "ชั้น ${className}"\n`;
+      csvContent += `รหัสประจำตัว: "${studentId}"\n`;
+      csvContent += `วันที่ออกเอกสาร: "${todayStr}"\n\n`;
+
       let lineSessions = ['เข้าแถวเช้า', 'เข้าแถวเที่ยง', 'เข้าแถวเย็น'];
       let lineTotal = 0, linePresent = 0, lineAbsent = 0, lineSkip = 0;
       let studentDayMap = {};
@@ -1197,12 +1063,12 @@
 
       let uniqueRiskDays = Object.keys(studentDayMap).length;
       let lineRate = lineTotal > 0 ? ((linePresent / lineTotal) * 100).toFixed(1) : "0.0";
-      let isRisk = uniqueRiskDays >= 5;
-      let lineStatusText = isRisk 
-        ? `⚠️ กลุ่มเสี่ยงด้านวินัย (ขาด/หนีแถว ≥ 5 วัน)` 
-        : `ปกติ (ผ่านเกณฑ์)`;
+      let lineStatusText = uniqueRiskDays >= 5 ? "⚠️ กลุ่มเสี่ยงด้านวินัย (ขาด/หนีแถว >= 5 วัน)" : "ปกติ (ผ่านเกณฑ์)";
 
-      // คำนวณสถิติรายวิชา
+      csvContent += "[ หมวดที่ 1: สรุปสถิติการเข้าร่วมกิจกรรมเข้าแถว (เช้า / เที่ยง / เย็น) ]\n";
+      csvContent += "รายการกิจกรรม, จำนวนรวม (ครั้ง), มาเรียน/สาย (ครั้ง), ขาด/หนีแถว (ครั้ง), อัตราการเข้าร่วม (%), สถานะการประเมิน\n";
+      csvContent += `"กิจกรรมเข้าแถวเคารพธงชาติและอบรมประจำวัน","${lineTotal}","${linePresent}","${lineAbsent + lineSkip}","${lineRate}%","${lineStatusText}"\n\n`;
+
       let subjectStats = {};
       studentRecords.forEach(r => {
         if (!lineSessions.includes(r.session.trim())) {
@@ -1215,181 +1081,51 @@
         }
       });
 
-      let excelHtml = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-          <!--[if gte mso 9]>
-          <xml>
-            <x:ExcelWorkbook>
-              <x:ExcelWorksheets>
-                <x:ExcelWorksheet>
-                  <x:Name>รายงานสถิติรายบุคคล</x:Name>
-                  <x:WorksheetOptions>
-                    <x:Print>
-                      <x:ValidPrinterInfo/>
-                      <x:PaperSizeIndex>9</x:PaperSizeIndex>
-                      <x:Scale>100</x:Scale>
-                      <x:FitWidth>1</x:FitWidth>
-                      <x:FitHeight>0</x:FitHeight>
-                    </x:Print>
-                    <x:PageSetup>
-                      <x:Layout x:Orientation="Portrait"/>
-                      <x:Header x:Margin="0.3"/>
-                      <x:Footer x:Margin="0.3"/>
-                      <x:PageMargins x:Bottom="0.5" x:Left="0.5" x:Right="0.5" x:Top="0.5"/>
-                    </x:PageSetup>
-                  </x:WorksheetOptions>
-                </x:ExcelWorksheet>
-              </x:ExcelWorksheets>
-            </x:ExcelWorkbook>
-          </xml>
-          <![endif]-->
-          <style>
-            @page {
-              size: A4 portrait;
-              margin: 1cm;
-            }
-            body, table, td, th { 
-              font-family: 'TH Sarabun PSK', 'TH Sarabun IT๙', 'THSarabunNew', 'Angsana New', sans-serif; 
-              font-size: 16pt; 
-              line-height: 1.25;
-              color: #000000;
-              background-color: #ffffff;
-            }
-            table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-            th, td { border: 1px solid #000000; padding: 4px 6px; text-align: center; vertical-align: middle; word-wrap: break-word; }
-            
-            .clean-title { font-size: 20pt; font-weight: bold; border: none; text-align: center; }
-            .clean-subtitle { font-size: 16pt; font-weight: bold; border: none; text-align: center; }
-            .section-title { background-color: #f1f5f9; font-size: 16pt; font-weight: bold; text-align: left; padding: 4px 8px; }
-            .bg-label { background-color: #ffffff; font-weight: bold; text-align: right; }
-            .no-border { border: none !important; }
-            .sign-cell { border: none !important; text-align: left !important; vertical-align: top !important; padding-top: 15px; padding-left: 10px; }
-          </style>
-        </head>
-        <body>
-          <table>
-            <colgroup>
-              <col style="width: 12%;">
-              <col style="width: 28%;">
-              <col style="width: 15%;">
-              <col style="width: 15%;">
-              <col style="width: 15%;">
-              <col style="width: 15%;">
-            </colgroup>
-
-            <!-- หัวกระดาษทางการ -->
-            <tr><td colspan="6" class="clean-title no-border" style="padding-top: 15px;">โรงเรียนบ้านนาโพธิ์</td></tr>
-            <tr><td colspan="6" class="clean-subtitle no-border">รายงานสรุปสถิติการเข้าเรียนและระเบียบวินัยรายบุคคล</td></tr>
-            <tr><td colspan="6" class="no-border" style="height:10px;"></td></tr>
-            
-            <!-- ข้อมูลนักเรียน -->
-            <tr><td colspan="6" class="section-title">ข้อมูลนักเรียน</td></tr>
-            <tr>
-              <td class="bg-label">ชื่อ-นามสกุล:</td><td style="text-align:left;"><b>${activeModalStudentName}</b></td>
-              <td class="bg-label">ระดับชั้น:</td><td style="text-align:left;">ชั้น ${className}</td>
-              <td class="bg-label">รหัสประจำตัว:</td><td style="text-align:left;">${studentId}</td>
-            </tr>
-            <tr>
-              <td class="bg-label">วันที่ออกเอกสาร:</td><td colspan="5" style="text-align:left;">${todayStr}</td>
-            </tr>
-            <tr><td colspan="6" class="no-border" style="height:10px;"></td></tr>
-
-            <!-- หมวด 1: กิจกรรมเข้าแถว -->
-            <tr><td colspan="6" class="section-title">1. สรุปสถิติการเข้าร่วมกิจกรรมเข้าแถว (เช้า / เที่ยง / เย็น)</td></tr>
-            <tr style="background-color: #f8fafc; font-weight:bold;">
-              <td colspan="2">รายการกิจกรรม</td><td>จำนวนรวม</td><td>มาเรียน/สาย</td><td>ขาด/หนีแถว</td><td>ผลการประเมิน</td>
-            </tr>
-            <tr>
-              <td colspan="2" style="text-align:left;">กิจกรรมเข้าแถวเคารพธงชาติและอบรมประจำวัน</td>
-              <td>${lineTotal} ครั้ง</td><td>${linePresent} ครั้ง</td><td>${lineAbsent + lineSkip} ครั้ง</td>
-              <td><b>${lineStatusText}</b></td>
-            </tr>
-            <tr><td colspan="6" class="no-border" style="height:10px;"></td></tr>
-
-            <!-- หมวด 2: รายวิชา -->
-            <tr><td colspan="6" class="section-title">2. สรุปเวลาเรียนแยกตามรายวิชา</td></tr>
-            <tr style="background-color: #f8fafc; font-weight:bold;">
-              <td colspan="2">ชื่อรายวิชา / กิจกรรมเรียน</td><td>เวลาทั้งหมด</td><td>มาเรียน</td><td>ขาด/หนี</td><td>ผลการประเมินเวลาเรียน</td>
-            </tr>`;
+      csvContent += "[ หมวดที่ 2: สรุปเวลาเรียนแยกตามรายวิชา ]\n";
+      csvContent += "ชื่อรายวิชา / กิจกรรมเรียน, เวลาเรียนทั้งหมด (คาบ), มาเรียน (คาบ), ขาด/หนี (คาบ), ร้อยละเวลาเรียน (%), ผลการประเมินเวลาเรียน\n";
 
       let hasSubjects = false;
       for (let subj in subjectStats) {
         hasSubjects = true;
         let st = subjectStats[subj];
         let rate = ((st.present / st.total) * 100).toFixed(1);
-        let isPass = rate >= 80.0;
-        let evalText = isPass 
-          ? `ผ่านเกณฑ์ (${rate}%)` 
-          : `⚠️ ติด มส. (${rate}%)`;
-
-        excelHtml += `
-          <tr>
-            <td colspan="2" style="text-align:left;">${subj}</td>
-            <td>${st.total} คาบ</td><td>${st.present} คาบ</td><td>${st.absent + st.skip} คาบ</td>
-            <td><b>${evalText}</b></td>
-          </tr>`;
+        let evalResult = rate < 80.0 ? "⚠️ ติด มส. (เวลาเรียนต่ำกว่า 80%)" : "ผ่านเกณฑ์เวลาเรียน";
+        csvContent += `"${subj}","${st.total}","${st.present}","${st.absent + st.skip}","${rate}%","${evalResult}"\n`;
       }
-      if (!hasSubjects) {
-        excelHtml += `<tr><td colspan="6" style="color:#64748b;">ไม่มีข้อมูลบันทึกรายวิชาในระบบ</td></tr>`;
-      }
-
-      excelHtml += `
-            <tr><td colspan="6" class="no-border" style="height:10px;"></td></tr>
-            <!-- หมวด 3: ประวัติข้อบกพร่อง -->
-            <tr><td colspan="6" class="section-title">3. ประวัติบันทึกการขาดเรียน / หนีเรียน</td></tr>
-            <tr style="background-color: #f8fafc; font-weight:bold;">
-              <td>ลำดับ</td><td>วันที่ / เวลา บันทึก</td><td>คาบเรียน</td><td colspan="2">ชื่อรายวิชา / กิจกรรม</td><td>สถานะ</td>
-            </tr>`;
+      if (!hasSubjects) csvContent += `"ไม่มีข้อมูลบันทึกรายวิชาในระบบ",-,-,-,-,-\n`;
+      csvContent += "\n";
 
       let problemRecords = studentRecords.filter(r => r.status === 'ขาด' || r.status === 'ขาดเรียน' || r.status === 'หนีเรียน');
+      csvContent += "[ หมวดที่ 3: ประวัติบันทึกข้อบกพร่อง (การขาดเรียน / หนีเรียน) ]\n";
+      csvContent += "ลำดับที่, วันที่ / เวลา บันทึก, ช่วงเวลา / คาบเรียน, ชื่อรายวิชา / กิจกรรม, สถานะการเช็คชื่อ\n";
+
       if (problemRecords.length === 0) {
-        excelHtml += `<tr><td colspan="6">ไม่พบประวัติการขาดหรือหนีเรียนในระบบ</td></tr>`;
+        csvContent += `"-","ไม่พบประวัติการขาดหรือหนีเรียนในระบบ","-","-","-\n`;
       } else {
         problemRecords.forEach((pr, idx) => {
-          excelHtml += `
-            <tr>
-              <td>${idx + 1}</td><td>${pr.date}</td><td>${pr.session}</td>
-              <td colspan="2" style="text-align:left;">${pr.subject}</td>
-              <td><b>${pr.status}</b></td>
-            </tr>`;
+          csvContent += `"${idx + 1}","${pr.date}","${pr.session}","${pr.subject}","${pr.status}"\n`;
         });
       }
+      csvContent += "\n";
 
-      excelHtml += `
-            <tr><td colspan="6" class="no-border" style="height:20px;"></td></tr>
-            
-            <!-- 📌 ท้ายเอกสาร: จัดวางระยะการลงชื่อชิดซ้ายคอลัมน์และไม่เว้นบรรทัดตรงตามแบบ -->
-            <tr>
-              <td colspan="3" class="sign-cell">
-                ลงชื่อ.................................................... ครูประจำชั้น/ครูผู้สอน<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(....................................................)<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;วันที่ ..... เดือน .................... พ.ศ. .........
-              </td>
-              <td colspan="3" class="sign-cell">
-                ลงชื่อ.................................................... ฝ่ายกิจการนักเรียน/ผู้บริหาร<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(....................................................)<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;วันที่ ..... เดือน .................... พ.ศ. .........
-              </td>
-            </tr>
-          </table>
-        </body>
-        </html>`;
+      csvContent += "====================================================================================================\n";
+      csvContent += "                                          การรับรองข้อมูล                                          \n";
+      csvContent += "====================================================================================================\n\n";
+      csvContent += 'ลงชื่อ.................................................... ครูประจำชั้น / ครูผู้สอน\n';
+      csvContent += '     (....................................................)\n';
+      csvContent += '     วันที่ ..... เดือน .................... พ.ศ. .........\n';
 
-      let blob = new Blob([excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      let blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       let link = document.createElement("a");
       let url = URL.createObjectURL(blob);
       link.setAttribute("href", url);
-      link.setAttribute("download", `รายงานสถิติรายบุคคล_${activeModalStudentName}_${new Date().toISOString().slice(0,10)}.xls`);
+      link.setAttribute("download", `รายงานสถิติรายบุคคล_${activeModalStudentName}_${new Date().toISOString().slice(0,10)}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     }
 
-    // ==========================================
-    // 📅 SCHEDULE TABLE FUNCTIONS
-    // ==========================================
+    // SCHEDULE TABLE
     function renderScheduleTable() {
       const cls = document.getElementById('scheduleClassSelect').value;
       const area = document.getElementById('scheduleResultArea');
@@ -1412,12 +1148,12 @@
         html += `<tr><td class="fw-bold text-info">${day}</td>`;
         for(let i = 1; i <= 4; i++) {
           let subj = (dbSchedule[day] && dbSchedule[day][cls] && dbSchedule[day][cls][i]) ? dbSchedule[day][cls][i] : "-";
-          html += `<td class="cell-editable" onclick="clickToEditSubject('${day}', '${cls}')">${subj}</td>`;
+          html += `<td class="cell-editable" onclick="clickToEditSubject('${day}', '${cls}', '${i}', '${subj}')">${subj}</td>`;
         }
         html += `<td class="lunch-cell"></td>`;
         for(let i = 5; i <= 7; i++) {
           let subj = (dbSchedule[day] && dbSchedule[day][cls] && dbSchedule[day][cls][i]) ? dbSchedule[day][cls][i] : "-";
-          html += `<td class="cell-editable" onclick="clickToEditSubject('${day}', '${cls}')">${subj}</td>`;
+          html += `<td class="cell-editable" onclick="clickToEditSubject('${day}', '${cls}', '${i}', '${subj}')">${subj}</td>`;
         }
         html += `</tr>`;
       });
@@ -1425,35 +1161,59 @@
       area.innerHTML = html;
     }
 
+    // 📅 BULK SCHEDULE EDITING (แก้ไขทั้งวัน)
+    function openBulkScheduleModal() {
+      const schClass = document.getElementById('scheduleClassSelect').value;
+      if (schClass) document.getElementById('bulkClassSelect').value = schClass;
+      document.getElementById('bulkAdminPassword').value = "";
+      
+      loadDayScheduleIntoModal();
+      if (!bulkModal) bulkModal = new bootstrap.Modal(document.getElementById('bulkScheduleModal'));
+      bulkModal.show();
+    }
+
+    function loadDayScheduleIntoModal() {
+      const cls = document.getElementById('bulkClassSelect').value;
+      const day = document.getElementById('bulkDaySelect').value;
+      for (let h = 1; h <= 7; h++) {
+        let currentSubj = (dbSchedule[day] && dbSchedule[day][cls] && dbSchedule[day][cls][h]) ? dbSchedule[day][cls][h] : "";
+        document.getElementById(`bulkHour_${h}`).value = currentSubj;
+      }
+    }
+
+    function saveBulkScheduleAdmin() {
+      const pwd = document.getElementById('bulkAdminPassword').value;
+      const cls = document.getElementById('bulkClassSelect').value;
+      const day = document.getElementById('bulkDaySelect').value;
+      if (!pwd) { alert("กรุณาใส่รหัสผ่าน Admin"); return; }
+
+      let scheduleObj = {};
+      for (let h = 1; h <= 7; h++) {
+        scheduleObj[h] = document.getElementById(`bulkHour_${h}`).value.trim();
+      }
+
+      google.script.run.withSuccessHandler(function(res) {
+        alert(res.msg);
+        if (res.success) {
+          bulkModal.hide();
+          google.script.run.withSuccessHandler(function(data){ 
+            dbSchedule = data; 
+            renderScheduleTable(); 
+          }).getScheduleData();
+        }
+      }).saveDailyScheduleData(pwd, day, cls, scheduleObj);
+    }
+
     // ==========================================
-    // 🔑 ADMIN CONTROLS (Single Sign-on & Persistent Login)
+    // 🔑 ADMIN CONTROLS, BACKUP & RESTORE
     // ==========================================
-    function clickToEditSubject(day, cls) {
-      currentAdminMode = "schedule";
-      selectedEditDay = day; 
-      selectedEditClass = cls;
+    function clickToEditSubject(day, cls, hour, currentSubj) {
+      selectedEditDay = day; selectedEditClass = cls; selectedEditHour = hour;
       
       document.getElementById('adminModalTitle').innerHTML = '<i class="bi bi-pencil-square text-warning me-2"></i> แก้ไขตารางเรียน (Admin)';
-      document.getElementById('editModalTargetText').innerText = `ชั้น ${cls} | วัน${day}`;
-      
-      // สร้างช่องกรอกวิชาทั้ง 7 คาบ
-      let inputsHtml = "";
-      for (let i = 1; i <= 7; i++) {
-        let existingSubj = (dbSchedule[day] && dbSchedule[day][cls] && dbSchedule[day][cls][i]) ? dbSchedule[day][cls][i] : "";
-        inputsHtml += `<div class="mb-2 text-start">
-                        <label class="form-label small text-muted mb-0">คาบที่ ${i}:</label>
-                        <input type="text" id="adminSubject_คาบ_${i}" value="${existingSubj}" placeholder="ป้อนชื่อวิชา (เว้นว่าง = ไม่มีเรียน)" class="form-control form-control-sm bg-dark text-white border-secondary">
-                       </div>`;
-      }
-      document.getElementById('scheduleBatchInputsGroup').innerHTML = inputsHtml;
-
-      // ตรวจสอบสถานะการล็อกอิน Admin ค้างไว้
-      if (isAdminLoggedIn) {
-        document.getElementById('adminPasswordGroup').style.display = 'none';
-      } else {
-        document.getElementById('adminPasswordGroup').style.display = 'block';
-        document.getElementById('adminPassword').value = "";
-      }
+      document.getElementById('editModalTargetText').innerText = `ชั้น ${cls} | วัน${day} | คาบที่ ${hour}`;
+      document.getElementById('adminSubject').value = currentSubj === "-" ? "" : currentSubj;
+      document.getElementById('adminPassword').value = "";
       
       document.getElementById('adminEditScheduleArea').style.display = 'block';
       document.getElementById('adminBackupArea').style.display = 'none';
@@ -1463,15 +1223,8 @@
     }
 
     function openAdminModalForBackup() {
-      currentAdminMode = "backup";
       document.getElementById('adminModalTitle').innerHTML = '<i class="bi bi-box-seam-fill text-warning me-2"></i> สำรองข้อมูลระบบ (Admin)';
-      
-      if (isAdminLoggedIn) {
-        document.getElementById('adminPasswordGroup').style.display = 'none';
-      } else {
-        document.getElementById('adminPasswordGroup').style.display = 'block';
-        document.getElementById('adminPassword').value = "";
-      }
+      document.getElementById('adminPassword').value = "";
       
       document.getElementById('adminEditScheduleArea').style.display = 'none';
       document.getElementById('adminBackupArea').style.display = 'block';
@@ -1480,45 +1233,27 @@
       adminModal.show();
     }
 
-    // ฟังก์ชันยิงข้อมูลเมื่อกด Submit ในฟอร์ม Admin
-    function submitAdminAction() {
-      if (currentAdminMode === "schedule") {
-        saveScheduleAdminBatch();
-      }
-    }
+    function saveScheduleAdmin() {
+      var pwd = document.getElementById('adminPassword').value;
+      var subj = document.getElementById('adminSubject').value.trim();
 
-    function saveScheduleAdminBatch() {
-      var pwd = isAdminLoggedIn ? currentAdminPassword : document.getElementById('adminPassword').value;
-      if (!pwd) { alert("กรุณากรอกรหัสผ่าน Admin"); return; }
-
-      var scheduleObj = {};
-      for (let i = 1; i <= 7; i++) {
-        var val = document.getElementById(`adminSubject_คาบ_${i}`).value.trim();
-        scheduleObj[i] = val;
-      }
+      if(!pwd) { alert("กรุณากรอกรหัสผ่าน Admin"); return; }
 
       google.script.run.withSuccessHandler(function(res) {
         alert(res.msg);
         if (res.success) {
-          // ล็อกอินสำเร็จ: บันทึกสถานะไว้ตลอดการเปิดหน้านี้
-          isAdminLoggedIn = true;
-          currentAdminPassword = pwd;
-          
           adminModal.hide();
           google.script.run.withSuccessHandler(function(data){ dbSchedule = data; renderScheduleTable(); }).getScheduleData();
         }
-      }).saveDailyScheduleData(pwd, selectedEditDay, selectedEditClass, scheduleObj);
+      }).saveScheduleData(pwd, selectedEditDay, selectedEditClass, selectedEditHour, subj);
     }
 
     function downloadBackupAdmin() {
-      var pwd = isAdminLoggedIn ? currentAdminPassword : document.getElementById('adminPassword').value;
+      var pwd = document.getElementById('adminPassword').value;
       if (!pwd) { alert("กรุณากรอกรหัสผ่าน Admin เพื่อยืนยันสิทธิ์"); return; }
 
       google.script.run.withSuccessHandler(function(res) {
         if (!res.success) { alert(res.msg); return; }
-
-        isAdminLoggedIn = true;
-        currentAdminPassword = pwd;
 
         const allSheets = res.data;
         const wb = XLSX.utils.book_new();
@@ -1548,7 +1283,7 @@
     }
 
     function uploadRestoreAdmin() {
-      var pwd = isAdminLoggedIn ? currentAdminPassword : document.getElementById('adminPassword').value;
+      var pwd = document.getElementById('adminPassword').value;
       if (!pwd) { alert("กรุณากรอกรหัสผ่าน Admin เพื่อยืนยันสิทธิ์"); return; }
 
       var fileInput = document.getElementById('restoreFileInput');
@@ -1569,11 +1304,7 @@
 
         google.script.run.withSuccessHandler(function(res) {
           alert(res.msg);
-          if (res.success) {
-            isAdminLoggedIn = true;
-            currentAdminPassword = pwd;
-            fileInput.value = "";
-          }
+          if (res.success) fileInput.value = "";
         }).restoreAttendanceData(pwd, rowsData);
       };
 
@@ -1581,184 +1312,16 @@
     }
 
     function clearOldDataAdmin() {
-      var pwd = isAdminLoggedIn ? currentAdminPassword : document.getElementById('adminPassword').value;
+      var pwd = document.getElementById('adminPassword').value;
       if (!pwd) { alert("กรุณากรอกรหัสผ่าน Admin เพื่อยืนยันสิทธิ์"); return; }
 
-      if (!confirm("⚠️ คำเตือน: คุณแน่ใจหรือไม่ที่จะลบข้อมูลการเช็คชื่อย้อนหลังเกิน 6 เดือน?")) {
+      if (!confirm("⚠️ คำเตือน: คุณแน่ใจหรือไม่ที่จะลบข้อมูลการเช็คชื่อย้อนหลังเกิน 6 เดือน?\n(แนะนำให้กด 'สำรองข้อมูล' เก็บไว้ก่อนทำการลบครับ)")) {
         return;
       }
 
       google.script.run.withSuccessHandler(function(res) {
         alert(res.msg);
-        if (res.success) {
-          isAdminLoggedIn = true;
-          currentAdminPassword = pwd;
-        }
       }).deleteAttendanceOlderThanSixMonths(pwd);
-    }
-
-    // 📌 ฟังก์ชันดาวน์โหลดรายงานนักเรียนติด มส. แยกกลุ่มตามรายวิชา
-    function exportMSStudentsReport() {
-      let currentClass = document.getElementById('analysisClassSelect').value || "ทุกห้อง";
-      let subjectSummary = {};
-
-      // 1. จัดกลุ่มและคำนวณสถิติแยกรายวิชา -> แยกรายบุคคล
-      rawAnalyticsRecords.forEach(r => {
-        let lineSessions = ['เข้าแถวเช้า', 'เข้าแถวเที่ยง', 'เข้าแถวเย็น'];
-        if (lineSessions.includes((r.session || '').trim())) return; // ไม่นำเข้าแถวมารวมในวิชาเรียน
-
-        let subj = r.subject || "กิจกรรมทั่วไป";
-        let stuKey = r.stuName || r.stuId;
-        if (!stuKey) return;
-
-        if (!subjectSummary[subj]) subjectSummary[subj] = {};
-        if (!subjectSummary[subj][stuKey]) {
-          subjectSummary[subj][stuKey] = {
-            id: r.stuId || '-',
-            name: r.stuName,
-            classRoom: r.className || currentClass,
-            totalClasses: 0,
-            present: 0,
-            absent: 0
-          };
-        }
-
-        subjectSummary[subj][stuKey].totalClasses++;
-        let st = (r.status || '').trim();
-        if (st === 'มา' || st === 'มาเรียน' || st === 'สาย') {
-          subjectSummary[subj][stuKey].present++;
-        } else if (st === 'ขาด' || st === 'ขาดเรียน' || st === 'หนีเรียน') {
-          subjectSummary[subj][stuKey].absent++;
-        }
-      });
-
-      // 2. สร้างโครงสร้างเนื้อหาไฟล์ CSV แยกตามหัวข้อรายวิชา
-      let csvContent = "\uFEFF";
-      let hasAnyMS = false;
-
-      Object.keys(subjectSummary).forEach(subj => {
-        let studentsInSubj = subjectSummary[subj];
-        let msList = [];
-
-        Object.keys(studentsInSubj).forEach(key => {
-          let s = studentsInSubj[key];
-          let rate = (s.totalClasses > 0) ? (s.present / s.totalClasses) * 100 : 100;
-          if (rate < 80.0) {
-            msList.push({
-              id: s.id,
-              name: s.name,
-              classRoom: s.classRoom,
-              total: s.totalClasses,
-              present: s.present,
-              absent: s.absent,
-              rate: rate.toFixed(1) + '%'
-            });
-          }
-        });
-
-        // ถ้าวิชานี้มีเด็กติด มส. ให้เพิ่มหัวข้อรายวิชาและตารางนักเรียนวิชานั้นๆ
-        if (msList.length > 0) {
-          hasAnyMS = true;
-          csvContent += `\n"=== รายวิชา: ${subj} ===",,,,,,,,\n`;
-          csvContent += "ลำดับ,รหัสประจำตัว,ชื่อ-นามสกุล,ระดับชั้น,คาบเรียนทั้งหมด,มาเรียน (ครั้ง),ขาด/หนี (ครั้ง),อัตราเข้าเรียน,ผลประเมิน\n";
-          
-          msList.forEach((s, idx) => {
-            csvContent += `"${idx + 1}","${s.id}","${s.name}","${s.classRoom}","${s.total}","${s.present}","${s.absent}","${s.rate}","ติด มส."\n`;
-          });
-          csvContent += "\n"; // เว้นบรรทัดระหว่างรายวิชา
-        }
-      });
-
-      if (!hasAnyMS) {
-        alert("🎉 ไม่พบนักเรียนที่ติด มส. ในรายวิชาใดๆ (ทุกคนมีเวลาเรียนผ่านเกณฑ์ 80% ขึ้นไป)");
-        return;
-      }
-
-      // 3. ส่งออกไฟล์ CSV
-      let blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      let link = document.createElement("a");
-      let url = URL.createObjectURL(blob);
-      link.setAttribute("href", url);
-      link.setAttribute("download", `รายงานนักเรียนติด_มส_แยกรายวิชา_${new Date().toISOString().slice(0,10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    // 📌 2. ฟังก์ชันดาวน์โหลดรายงาน มส. "เฉพาะวิชาที่เลือก"
-    function exportSingleSubjectMSReport(subjectName) {
-      let currentClass = document.getElementById('analysisClassSelect').value || "ทุกห้อง";
-      let studentMap = {};
-
-      // 1. กรองเฉพาะบันทึกของวิชาที่เลือก
-      rawAnalyticsRecords.forEach(r => {
-        let subj = r.subject || "กิจกรรมทั่วไป";
-        if (subj !== subjectName) return; // เอาเฉพาะวิชาที่ตรงกัน
-
-        let stuKey = r.stuName || r.stuId;
-        if (!stuKey) return;
-
-        if (!studentMap[stuKey]) {
-          studentMap[stuKey] = {
-            id: r.stuId || '-',
-            name: r.stuName,
-            classRoom: r.className || currentClass,
-            totalClasses: 0,
-            present: 0,
-            absent: 0
-          };
-        }
-
-        studentMap[stuKey].totalClasses++;
-        let st = (r.status || '').trim();
-        if (st === 'มา' || st === 'มาเรียน' || st === 'สาย') {
-          studentMap[stuKey].present++;
-        } else if (st === 'ขาด' || st === 'ขาดเรียน' || st === 'หนีเรียน') {
-          studentMap[stuKey].absent++;
-        }
-      });
-
-      // 2. คัดกรองนักเรียนที่อัตราเข้าเรียน < 80% ในวิชานี้
-      let msList = [];
-      Object.keys(studentMap).forEach(key => {
-        let s = studentMap[key];
-        let rate = (s.totalClasses > 0) ? (s.present / s.totalClasses) * 100 : 100;
-        if (rate < 80.0) {
-          msList.push({
-            id: s.id,
-            name: s.name,
-            classRoom: s.classRoom,
-            total: s.totalClasses,
-            present: s.present,
-            absent: s.absent,
-            rate: rate.toFixed(1) + '%'
-          });
-        }
-      });
-
-      if (msList.length === 0) {
-        alert(`🎉 ไม่พบนักเรียนที่ติด มส. ในวิชา "${subjectName}" (ทุกคนมีเวลาเรียนผ่านเกณฑ์ 80% ขึ้นไป)`);
-        return;
-      }
-
-      // 3. สร้างไฟล์ CSV สรุปเฉพาะวิชาที่เลือก
-      let csvContent = "\uFEFF";
-      csvContent += `"=== รายงานสรุปนักเรียนติด มส. วิชา: ${subjectName} ===",,,,,,,,\n\n`;
-      csvContent += "ลำดับ,รหัสประจำตัว,ชื่อ-นามสกุล,ระดับชั้น,คาบเรียนทั้งหมด,มาเรียน (ครั้ง),ขาด/หนี (ครั้ง),อัตราเข้าเรียน,ผลประเมิน\n";
-
-      msList.forEach((s, idx) => {
-        csvContent += `"${idx + 1}","${s.id}","${s.name}","${s.classRoom}","${s.total}","${s.present}","${s.absent}","${s.rate}","ติด มส."\n`;
-      });
-
-      let cleanFileName = subjectName.replace(/[/\\?%*:|"<>]/g, '_');
-      let blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      let link = document.createElement("a");
-      let url = URL.createObjectURL(blob);
-      link.setAttribute("href", url);
-      link.setAttribute("download", `รายงาน_มส_${cleanFileName}_${new Date().toISOString().slice(0,10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
     }
   </script>
 </body>
