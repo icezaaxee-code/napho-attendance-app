@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบเช็คชื่อ โรงเรียนบ้านนาโพธิ์</title>
+  <title>ระบบเช็คชื่อรายคาบเรียน - โรงเรียนบ้านนาโพธิ์</title>
+  
+  <!-- Google Fonts & Bootstrap 5 & Bi Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -12,7 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
-  <!-- 📌 แท็ก PWA บน iOS -->
+  <!-- iOS Web App Meta Tags -->
   <meta name="apple-mobile-web-app-title" content="เช็คชื่อนาโพธิ์">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,13 +29,40 @@
       --border-color: rgba(255, 255, 255, 0.08);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --c-ma: #10b981; --c-la: #38bdf8; --c-sai: #f59e0b; --c-khad: #ef4444; --c-nee: #a855f7;
+      --c-ma: #10b981; 
+      --c-la: #38bdf8; 
+      --c-sai: #f59e0b; 
+      --c-khad: #ef4444; 
+      --c-nee: #a855f7;
     }
-    body { font-family: 'Prompt', sans-serif; background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b0f19 75%); color: var(--text-main); margin: 0; padding: 12px; padding-bottom: 90px; min-height: 100vh; }
 
-    .app-header { text-align: center; margin-bottom: 18px; }
-    .app-logo { width: 85px; height: 85px; filter: drop-shadow(0 6px 14px rgba(59, 130, 246, 0.35)); }
-    .app-title { color: #60a5fa; font-size: 1.3em; font-weight: 700; margin: 4px 0 0 0; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b0f19 75%);
+      color: var(--text-main);
+      margin: 0;
+      padding: 12px;
+      padding-bottom: 90px;
+      min-height: 100vh;
+    }
+
+    .app-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .app-logo {
+      width: 85px;
+      height: 85px;
+      filter: drop-shadow(0 6px 14px rgba(59, 130, 246, 0.35));
+    }
+
+    .app-title {
+      color: #60a5fa;
+      font-size: 1.3em;
+      font-weight: 700;
+      margin: 4px 0 0 0;
+    }
 
     .date-pill-badge {
       display: inline-block;
@@ -48,54 +77,163 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
-    .tabs { display: flex; background: rgba(21, 28, 46, 0.8); border: 1px solid var(--border-color); border-radius: 14px; padding: 5px; margin-bottom: 16px; gap: 5px; overflow-x: auto; }
-    .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; font-weight: 500; color: var(--text-muted); border-radius: 10px; font-size: 0.85em; min-width: 80px; }
-    .tab.active { background: #3b82f6; color: #ffffff; font-weight: 600; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4); }
+    .tabs {
+      display: flex;
+      background: rgba(21, 28, 46, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 16px;
+      gap: 5px;
+      overflow-x: auto;
+    }
 
-    .custom-card { background: rgba(30, 41, 59, 0.65); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    input[type="date"], select, input[type="text"], input[type="password"] { padding: 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--surface); color: var(--text-main); font-size: 0.9em; width: 100%; outline: none; }
-    
-    .student-card { background: rgba(30, 41, 59, 0.65); padding: 12px; margin-bottom: 10px; border-radius: 12px; border: 1px solid var(--border-color); }
-    .status-group { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .status-group input[type="radio"] { display: none; }
-    .status-group label { flex: 1; text-align: center; padding: 7px 0; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(15, 23, 42, 0.6); color: #94a3b8; font-size: 0.85em; cursor: pointer; min-width: 40px; }
-    
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-radius: 10px;
+      font-size: 0.85em;
+      min-width: 80px;
+    }
+
+    .tab.active {
+      background: #3b82f6;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    }
+
+    .custom-card {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    input[type="date"], select, input[type="text"], input[type="password"] {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.9em;
+      width: 100%;
+      outline: none;
+    }
+
+    .student-card {
+      background: rgba(30, 41, 59, 0.65);
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .status-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .status-group input[type="radio"] {
+      display: none;
+    }
+
+    .status-group label {
+      flex: 1;
+      text-align: center;
+      padding: 7px 0;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.6);
+      color: #94a3b8;
+      font-size: 0.85em;
+      cursor: pointer;
+      min-width: 40px;
+    }
+
     .status-group input[value="มา"]:checked + label { background: rgba(16, 185, 129, 0.22); color: #34d399; border-color: var(--c-ma); }
     .status-group input[value="สาย"]:checked + label { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border-color: var(--c-sai); }
     .status-group input[value="ลา"]:checked + label { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border-color: var(--c-la); }
     .status-group input[value="ขาด"]:checked + label { background: rgba(239, 68, 68, 0.22); color: #f87171; border-color: var(--c-khad); }
     .status-group input[value="หนีเรียน"]:checked + label { background: rgba(168, 85, 247, 0.22); color: #c084fc; border-color: var(--c-nee); }
 
-    .btn-action { 
-      width: 100%; 
-      padding: 13px; 
-      background: linear-gradient(135deg, #10b981, #059669); 
-      color: white; 
-      border: none; 
-      font-weight: 600; 
-      border-radius: 12px; 
+    .btn-action {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      font-weight: 600;
+      border-radius: 12px;
       transition: transform 0.1s ease, box-shadow 0.2s ease;
       cursor: pointer;
     }
+
     .btn-action:active {
       transform: scale(0.96);
       box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
     }
 
-    .btn-outline-bw { border: 1px solid var(--border-color); color: #94a3b8; font-weight: 600; font-size: 0.8rem; background-color: var(--surface); padding: 8px 4px; }
-    .btn-check:checked + .btn-outline-bw { background-color: #3b82f6; color: white; border-color: #3b82f6; }
+    .btn-outline-bw {
+      border: 1px solid var(--border-color);
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 0.8rem;
+      background-color: var(--surface);
+      padding: 8px 4px;
+    }
 
-    .stat-box { background-color: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; color: #ffffff; }
-    .table-wrapper { overflow-x: auto; background: rgba(15, 23, 42, 0.85); border-radius: 14px; border: 1px solid var(--border-color); }
-    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
-    th, td { padding: 12px 10px; text-align: center; border: 1px solid rgba(255,255,255,0.06); font-size: 0.85em; }
-    th { background-color: rgba(30, 41, 59, 0.95); color: #94a3b8; font-weight: 600; }
-    
+    .btn-check:checked + .btn-outline-bw {
+      background-color: #3b82f6;
+      color: white;
+      border-color: #3b82f6;
+    }
+
+    .stat-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      color: #ffffff;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.85em;
+    }
+
+    th {
+      background-color: rgba(30, 41, 59, 0.95);
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
     .status-absent-text { color: #ef4444 !important; font-weight: 700 !important; }
     .status-skip-text { color: #f97316 !important; font-weight: 700 !important; }
     .badge-bw-pass { background-color: rgba(16, 185, 129, 0.2); color: #34d399; padding: 4px 8px; border-radius: 6px; border: 1px solid #059669; }
     .badge-bw-fail { background-color: rgba(239, 68, 68, 0.2); color: #f87171; padding: 4px 8px; border-radius: 6px; border: 1px solid #dc2626; font-weight: bold; }
-
+    
     .cell-editable { cursor: pointer; transition: background 0.2s; }
     .cell-editable:hover { background-color: rgba(59, 130, 246, 0.25) !important; color: #60a5fa !important; }
     .lunch-cell { background-color: rgba(30, 41, 59, 0.5) !important; color: var(--text-muted); font-weight: bold; }
@@ -108,7 +246,7 @@
 
     <!-- 📌 HEADER -->
     <div class="app-header">
-      <img src="https://i.postimg.cc/59DMTNtF/Logo-napho-Photoroom.png" alt="โลโก้" class="app-logo">
+      <img src="https://i.postimg.cc/59DMTNtF/Logo-napho-Photoroom.png" alt="โลโก้โรงเรียน" class="app-logo">
       <h2 class="app-title">ระบบเช็คชื่อรายคาบเรียน</h2>
       <div class="text-white-50 fs-6">โรงเรียนบ้านนาโพธิ์</div>
       
@@ -138,7 +276,11 @@
         <div class="row g-2 mb-2">
           <div class="col-6">
             <select id="daySelect" onchange="updateSessionOptions()">
-              <option value="จันทร์">จันทร์</option><option value="อังคาร">อังคาร</option><option value="พุธ">พุธ</option><option value="พฤหัสบดี">พฤหัสบดี</option><option value="ศุกร์">ศุกร์</option>
+              <option value="จันทร์">จันทร์</option>
+              <option value="อังคาร">อังคาร</option>
+              <option value="พุธ">พุธ</option>
+              <option value="พฤหัสบดี">พฤหัสบดี</option>
+              <option value="ศุกร์">ศุกร์</option>
             </select>
           </div>
           <div class="col-6">
@@ -198,7 +340,7 @@
           </div>
         </div>
 
-        <!-- 📌 ส่วนปฏิทินเลือกช่วงวันที่ (Custom Date Range) -->
+        <!-- 📆 ปฏิทินเลือกช่วงวันที่ (Custom Date Range Picker) -->
         <div id="customDateRangeBox" class="p-2 mb-3 rounded bg-dark border border-secondary" style="display:none;">
           <div class="row g-2">
             <div class="col-6">
@@ -216,7 +358,7 @@
           <i class="bi bi-file-earmark-excel-fill me-1"></i> ดาวน์โหลดข้อมูล (Excel/CSV)
         </button>
 
-        <!-- สลับมุมมอง 4 แบบ -->
+        <!-- แถบสลับมุมมองสถิติ -->
         <div class="btn-group w-100 mb-3" role="group">
           <input type="radio" class="btn-check" name="anaViewType" id="viewRoom" checked onclick="switchAnalyticsView('room')">
           <label class="btn btn-outline-bw" for="viewRoom">รายห้อง</label>
@@ -297,7 +439,11 @@
           <div class="mb-3">
             <label class="small text-muted mb-1">เลือกวัน:</label>
             <select id="bulkDaySelect" class="fw-bold" onchange="loadDayScheduleIntoModal()">
-              <option value="จันทร์">จันทร์</option><option value="อังคาร">อังคาร</option><option value="พุธ">พุธ</option><option value="พฤหัสบดี">พฤหัสบดี</option><option value="ศุกร์">ศุกร์</option>
+              <option value="จันทร์">จันทร์</option>
+              <option value="อังคาร">อังคาร</option>
+              <option value="พุธ">พุธ</option>
+              <option value="พฤหัสบดี">พฤหัสบดี</option>
+              <option value="ศุกร์">ศุกร์</option>
             </select>
           </div>
           <div class="p-2 mb-2 rounded bg-dark border border-secondary">
@@ -381,10 +527,10 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // 📌 วาง Web App URL จาก Apps Script ของคุณที่นี่
+    // 📌 วาง Web App URL จาก Google Apps Script ของคุณที่นี่
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxNdz-phXryVhkMtnZqwbsv-2Ged7nZlbv4llpmXN4xLyHxsJrRnM3GgAaeGVYR5-22/exec";
 
-    // 🌉 Bridge รองรับทั้ง Vercel (Fetch) และ Google Apps Script iframe
+    // 🌉 Bridge เชื่อมโยง API
     const google = {
       script: {
         run: {
@@ -533,7 +679,7 @@
       } else if (tabName === 'analytics') {
         document.querySelectorAll('.tab')[1].classList.add('active');
         document.getElementById('tab-content-analytics').style.display = 'block';
-        if(document.getElementById('analysisClassSelect').value) {
+        if (document.getElementById('analysisClassSelect').value) {
           loadAnalyticsMainData();
         }
       } else if (tabName === 'schedule') {
@@ -705,9 +851,9 @@
           <div class="small text-muted">คิดจากข้อมูลเช็คชื่อทั้งหมด ${total} รายการ</div>
         </div>
 
-        <!-- 📊 พื้นที่แสดงกราฟ Chart.js -->
+        <!-- 📊 ส่วนแสดงกราฟวงกลม Chart.js -->
         <div class="stat-box p-3 mb-3 text-center">
-          <h6 class="fw-bold text-info mb-2"><i class="bi bi-pie-chart-fill me-1"></i> แผนภูมิสัดส่วนการเข้าเรียน</h6>
+          <h6 class="fw-bold text-info mb-3"><i class="bi bi-pie-chart-fill me-1"></i> แผนภูมิสัดส่วนการเข้าเรียน</h6>
           <div style="max-height: 220px; position: relative;">
             <canvas id="analyticsDoughnutChart"></canvas>
           </div>
@@ -740,7 +886,7 @@
 
       container.innerHTML = html;
 
-      // 🎨 วาดกราฟ Chart.js
+      // 🎨 ฟังก์ชันคำนวณและสร้างกราฟ Chart.js
       setTimeout(() => {
         let ctx = document.getElementById('analyticsDoughnutChart');
         if (ctx) {
@@ -805,7 +951,7 @@
             html += `<tr>
                       <td>${document.getElementById('analysisClassSelect').value}</td>
                       <td><b>${sName}</b></td>
-                      <td><span class="badge-bw-fail">${pRate}%</span></td>
+                      <td><span class="badge badge-bw-fail">${pRate}%</span></td>
                     </tr>`;
           }
         }
@@ -935,7 +1081,6 @@
       body.innerHTML = '<div class="loading">กำลังประมวลผลข้อมูล...</div>';
 
       let studentRecords = rawAnalyticsRecords.filter(r => r.stuName === studentName);
-
       let lineSessions = ['เข้าแถวเช้า', 'เข้าแถวเที่ยง', 'เข้าแถวเย็น'];
       let lineTotal = 0, linePresent = 0, lineAbsent = 0, lineLate = 0, lineLeave = 0, lineSkip = 0;
 
@@ -976,6 +1121,7 @@
 
       html += `<h6 class="fw-bold text-info mb-2">สรุปเวลาเรียนแยกรายวิชา</h6>`;
       html += `<div class="table-wrapper mb-3"><table><thead><tr><th>วิชา</th><th>มาเรียน</th><th>ขาด/หนี</th><th>คิดเป็น</th></tr></thead><tbody>`;
+
       for (let subj in subjectStats) {
         let st = subjectStats[subj];
         let rate = ((st.present / st.total) * 100).toFixed(1);
@@ -1161,7 +1307,7 @@
       area.innerHTML = html;
     }
 
-    // 📅 BULK SCHEDULE EDITING (แก้ไขทั้งวัน)
+    // 📅 BULK SCHEDULE EDITING (แก้ไขรายวัน)
     function openBulkScheduleModal() {
       const schClass = document.getElementById('scheduleClassSelect').value;
       if (schClass) document.getElementById('bulkClassSelect').value = schClass;
